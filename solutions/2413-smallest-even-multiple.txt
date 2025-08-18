@@ -1,0 +1,16 @@
+======================================================
+Problem no:2413
+problem name:Smallest Even Multiple
+
+code:
+class Solution:
+    def smallestEvenMultiple(self, n: int) -> int:
+        for i in range(2,9999999999):
+            if(i%2==0 and i%n==0):
+                return i
+                break
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Math, Brute Force

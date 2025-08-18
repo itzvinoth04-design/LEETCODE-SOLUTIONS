@@ -1,0 +1,15 @@
+======================================================
+Problem no:69
+problem name:Sqrt(x)
+
+code:
+class Solution:
+    def mySqrt(self, x: int) -> int:
+        a = sqrt(x)
+        b=int(a)
+        return b
+
+=-------------------------------------------------------------------------=
+time complexity:O(1)
+space complexity:O(1)
+topic used/covered:Math

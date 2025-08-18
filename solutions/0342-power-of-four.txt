@@ -1,0 +1,20 @@
+======================================================
+Problem no:342
+problem name:Power of Four
+
+code:
+class Solution:
+    def isPowerOfFour(self, n: int) -> bool:
+        for i in range(0,100):
+            a=pow(4,i)
+            if(a==n):
+                return True
+                break
+            else:
+                continue
+        return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(1) (fixed loop of at most 100 iterations)
+space complexity:O(1)
+topic used/covered:Math, Iteration

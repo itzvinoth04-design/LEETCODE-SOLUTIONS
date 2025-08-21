@@ -1,0 +1,21 @@
+======================================================
+Problem no:66
+problem name:Plus One
+
+code:
+class Solution:
+    def plusOne(self, digits: List[int]) -> List[int]:
+        s=""
+        for i in digits:
+            s+=str(i)
+        c=int(s)+1
+        d=str(c)
+        m=[]
+        for i in d:
+            m.append(int(i))
+        return m        
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (big-int decimal-string conversion; n = len(digits))
+space complexity:O(n)
+topic used/covered:Array, Math, String

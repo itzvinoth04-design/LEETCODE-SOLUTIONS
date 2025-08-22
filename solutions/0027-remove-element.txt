@@ -1,0 +1,21 @@
+======================================================
+Problem no:27
+problem name:Remove Element
+
+code:
+class Solution:
+    def removeElement(self, nums: List[int], val: int) -> int:
+        c=[]
+        for i in range(0,len(nums)):
+            if(nums[i]==val):
+                continue
+            else:
+                c.append(nums[i])
+        for k in range(0,len(c)):
+            nums[k]=c[k]
+        return len(c)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array

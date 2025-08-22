@@ -1,0 +1,60 @@
+======================================================
+Problem no:13
+problem name:Roman to Integer
+
+code:
+class Solution:
+    def romanToInt(self, s: str) -> int:
+        c=0
+        i=0
+        a=str(s)
+        b=len(a)-1
+        while(i<len(a)):
+            if((i!=b)and(a[i]=="I"  and a[i+1]=='V')):
+                c+=4
+                i+=2
+            elif((i!=b)and(a[i]=='I' and a[i+1]=='X')):
+                c+=9
+                i+=2
+            elif((i!=b)and(a[i]=='X' and a[i+1]=='L')):
+                c+=40
+                i+=2
+            elif((i!=b)and(a[i]=='X' and a[i+1]=='C')):
+                c+=90
+                i+=2
+            elif((i!=b)and(a[i]=='C' and a[i+1]=='D')):
+                c+=400
+                i+=2 
+            elif((i!=b)and(a[i]=='C' and a[i+1]=='M')):
+                c+=900
+                i+=2  
+            elif(a[i]=='I'):
+                c+=1
+                i+=1
+            elif(a[i]=='V'):
+                c+=5
+                i+=1 
+            elif(a[i]=='I'):
+                c+=1
+                i+=1
+            elif(a[i]=='X'):
+                c+=10
+                i+=1 
+            elif(a[i]=='L'):
+                c+=50
+                i+=1 
+            elif(a[i]=='C'):
+                c+=100
+                i+=1  
+            elif(a[i]=='D'):
+                c+=500
+                i+=1  
+            elif(a[i]=='M'):
+                c+=1000
+                i+=1             
+        return c            
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:String, Simulation

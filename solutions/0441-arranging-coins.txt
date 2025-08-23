@@ -1,0 +1,21 @@
+======================================================
+Problem no:441
+problem name:Arranging Coins
+
+code:
+class Solution:
+    def arrangeCoins(self, n: int) -> int:
+        a=0
+        for i in range(1,999999999999999999999999999):
+        
+            if(n>=i):
+                a+=1
+                n-=i
+            else:
+                break
+        return a            
+
+=-------------------------------------------------------------------------=
+time complexity:O(sqrt(n))
+space complexity:O(1)
+topic used/covered:Math, Simulation

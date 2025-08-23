@@ -1,0 +1,25 @@
+======================================================
+Problem no:414
+problem name:Third Maximum Number
+
+code:
+class Solution:
+    def thirdMax(self, nums: List[int]) -> int:
+        
+        if(len(nums)==2  or len(nums)==1):
+            return max(nums)
+        else:
+            c=sorted(nums)
+            temp=[]
+            for i in c:
+                if(i not in temp):
+                    temp.append(i)
+            if(len(temp)==1 or len(temp)==2):
+                return max(temp)
+            else:           
+                return temp[len(temp)-3]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (linear 'in' check on list temp after O(n log n) sort)
+space complexity:O(n)
+topic used/covered:Array, Sorting, Linear Search

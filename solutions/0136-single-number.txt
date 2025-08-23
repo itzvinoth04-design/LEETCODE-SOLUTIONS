@@ -1,0 +1,20 @@
+======================================================
+Problem no:136
+problem name:Single Number
+
+code:
+class Solution:
+    def singleNumber(self, nums: List[int]) -> int:
+        c=sorted(nums)
+        temp=[]
+        for i in range(len(c)):
+            if c[i] not in temp:
+                temp.append(c[i])
+            elif c[i] in temp:
+                temp.remove(c[i-1])
+        return temp[0]    
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting

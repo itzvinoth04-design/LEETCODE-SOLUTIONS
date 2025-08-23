@@ -1,0 +1,21 @@
+======================================================
+Problem no:258
+problem name:Add Digits
+
+code:
+class Solution:
+    def addDigits(self, num: int) -> int:
+        m=num
+        while(m>9):
+            a=str(m)
+            c=0
+            for i in range(0,len(a)):
+                c+=int(a[i])
+                m=c
+        return m
+   
+
+=-------------------------------------------------------------------------=
+time complexity:O(log num) (O(d) for d digits)
+space complexity:O(log num) (O(d) for d digits)
+topic used/covered:Math, String, Simulation

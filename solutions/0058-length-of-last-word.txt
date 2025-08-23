@@ -1,0 +1,16 @@
+======================================================
+Problem no:58
+problem name:Length of Last Word
+
+code:
+class Solution:
+    def lengthOfLastWord(self, s: str) -> int:
+        a=s.split()
+        c=len(a)-1
+        b=len(a[c])
+        return b
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:String

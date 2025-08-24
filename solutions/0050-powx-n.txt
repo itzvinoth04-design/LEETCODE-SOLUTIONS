@@ -1,0 +1,13 @@
+======================================================
+Problem no:50
+problem name:Pow(x, n)
+
+code:
+class Solution:
+    def myPow(self, x: float, n: int) -> float:
+        return pow(x,n)
+
+=-------------------------------------------------------------------------=
+time complexity:O(log |n|)
+space complexity:O(1)
+topic used/covered:Math, Binary Exponentiation

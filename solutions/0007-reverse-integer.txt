@@ -1,0 +1,25 @@
+======================================================
+Problem no:7
+problem name:Reverse Integer
+
+code:
+class Solution:
+    def reverse(self, x: int) -> int:
+        a=str(x)
+        s=""
+        if(x>=2147483648 or x<=-2147483648):
+            s+="0"
+        elif(a[0]=="-"):
+            s+="-"+ a[:0:-1]
+        else:
+            s= a[::-1]   
+        b=int(s)
+        if(b>=2147483648 or b<=-2147483648):
+            return 0
+        else:
+            return b
+
+=-------------------------------------------------------------------------=
+time complexity:O(log |x|) (O(1) for 32-bit int)
+space complexity:O(log |x|) (O(1) for 32-bit int)
+topic used/covered:Math, String

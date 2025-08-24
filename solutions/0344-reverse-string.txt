@@ -1,0 +1,13 @@
+======================================================
+Problem no:344
+problem name:Reverse String
+
+code:
+class Solution:
+    def reverseString(self, s: List[str]) -> None:
+        s[:]=s[::-1]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n) (slice copy s[::-1])
+topic used/covered:Array, String

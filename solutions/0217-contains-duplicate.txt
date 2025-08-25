@@ -1,0 +1,23 @@
+======================================================
+Problem no:217
+problem name:Contains Duplicate
+
+code:
+class Solution:
+    def containsDuplicate(self, nums: List[int]) -> bool:
+        temp=set()
+        f=0
+        for i in nums:
+            if i in temp:
+                f=1
+                return True
+                break
+            else:
+                temp.add(i)
+        if(f==0):
+            return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array, Hash Set

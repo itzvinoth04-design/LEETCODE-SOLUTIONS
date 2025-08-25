@@ -1,0 +1,14 @@
+======================================================
+Problem no:215
+problem name:Kth Largest Element in an Array
+
+code:
+class Solution:
+    def findKthLargest(self, nums: List[int], k: int) -> int:
+        a=sorted(nums)
+        return a[len(a)-k]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting

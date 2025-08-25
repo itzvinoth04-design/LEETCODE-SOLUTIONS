@@ -1,0 +1,17 @@
+======================================================
+Problem no:28
+problem name:Find the Index of the First Occurrence in a String
+
+code:
+class Solution:
+    def strStr(self, haystack: str, needle: str) -> int:
+        if(needle in haystack):
+            i=haystack.find(needle)
+        else:
+            i=-1
+        return i
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * m) (worst-case substring search; n = len(haystack), m = len(needle))
+space complexity:O(1)
+topic used/covered:String, String Matching

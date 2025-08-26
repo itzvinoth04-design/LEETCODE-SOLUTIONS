@@ -1,0 +1,22 @@
+======================================================
+Problem no:233
+problem name:Number of Digit One
+
+code:
+class Solution:
+    def countDigitOne(self, n: int) -> int:
+        count = 0
+        num_digits = len(str(n))  # total digits in n
+        
+        i = 1  # current digit place
+        for _ in range(num_digits):
+            divider = i * 10
+            count += (n // divider) * i + min(max(n % divider - i + 1, 0), i)
+            i *= 10  # move to next digit place
+        
+        return count
+
+=-------------------------------------------------------------------------=
+time complexity:O(log n) (number of digits in n)
+space complexity:O(log n) (from str(n))
+topic used/covered:Math, Digit Counting

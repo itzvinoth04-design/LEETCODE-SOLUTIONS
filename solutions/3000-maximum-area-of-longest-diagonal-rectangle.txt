@@ -1,0 +1,30 @@
+======================================================
+Problem no:3000
+problem name:Maximum Area of Longest Diagonal Rectangle
+
+code:
+import math
+from typing import List
+
+class Solution:
+    def areaOfMaxDiagonal(self, dimensions: List[List[int]]) -> int:
+        m = -1
+        c = -1
+        for i in dimensions:
+            a = 0
+            for j in i:
+                a += j * j
+            l = math.sqrt(a)
+            if l > m or (l == m and i[0] * i[1] > dimensions[c][0] * dimensions[c][1]):
+                m = l
+                c = dimensions.index(i)
+        
+        o = 1
+        for j in dimensions[c]:
+            o *= j
+        return o
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (dimensions.index(i) linear scan inside loop; n = len(dimensions))
+space complexity:O(1)
+topic used/covered:Array, Math, Geometry

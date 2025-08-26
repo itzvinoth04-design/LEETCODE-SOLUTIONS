@@ -1,0 +1,16 @@
+======================================================
+Problem no:43
+problem name:Multiply Strings
+
+code:
+class Solution:
+    def multiply(self, num1: str, num2: str) -> str:
+        a=int(num1)
+        b=int(num2)
+        c=a*b
+        return str(c)
+
+=-------------------------------------------------------------------------=
+time complexity:O((m + n)^2) (big-int string conversion and multiplication; m = len(num1), n = len(num2))
+space complexity:O(m + n)
+topic used/covered:Math, String

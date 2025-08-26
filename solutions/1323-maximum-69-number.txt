@@ -1,0 +1,28 @@
+======================================================
+Problem no:1323
+problem name:Maximum 69 Number
+
+code:
+class Solution:
+    def maximum69Number (self, num: int) -> int:
+        a=str(num)
+        m=0
+        c=len(a)
+        for i in range(c):
+            if a[i]=="6":
+                b="9"
+            else:
+                b="6"
+            d=a[:i]+b+a[i+1:]
+            if(int(d)>m):
+                m=int(d)
+        if(m>num):
+            return m
+        else:
+            return num
+            
+
+=-------------------------------------------------------------------------=
+time complexity:O((log num)^2) (O(d^2) for d digits; O(1) for bounded num)
+space complexity:O(log num) (O(d) for d digits)
+topic used/covered:Math, String, Brute Force

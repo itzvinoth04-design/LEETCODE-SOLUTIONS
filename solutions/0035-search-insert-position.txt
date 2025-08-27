@@ -1,0 +1,24 @@
+======================================================
+Problem no:35
+problem name:Search Insert Position
+
+code:
+class Solution:
+    def searchInsert(self, nums: List[int], target: int) -> int:
+        f=0
+        for i in range(len(nums)):
+            if(nums[i]==target):
+                return i
+                f=1
+                break
+            elif(nums[i]>target):
+                return i
+                f=1
+                break
+        if(f==0):
+            return len(nums)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Linear Search

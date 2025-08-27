@@ -1,0 +1,17 @@
+======================================================
+Problem no:33
+problem name:Search in Rotated Sorted Array
+
+code:
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        if(target in nums):
+            return nums.index(target)
+        else:
+            return -1
+            
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Linear Search

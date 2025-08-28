@@ -1,0 +1,21 @@
+======================================================
+Problem no:169
+problem name:Majority Element
+
+code:
+class Solution:
+    def majorityElement(self, nums: List[int]) -> int:
+        a=set(nums)
+        m=-1
+        c=-1
+        for i in a:
+            d=nums.count(i)
+            if(d>m):
+                c=i
+                m=d
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (calls nums.count(i) for each unique element in set)
+space complexity:O(n)
+topic used/covered:Array, Hash Set, Counting

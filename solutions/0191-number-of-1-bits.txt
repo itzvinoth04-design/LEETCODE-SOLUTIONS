@@ -1,0 +1,13 @@
+======================================================
+Problem no:191
+problem name:Number of 1 Bits
+
+code:
+class Solution:
+    def hammingWeight(self, n: int) -> int:
+        return bin(n).count("1")
+
+=-------------------------------------------------------------------------=
+time complexity:O(log n) (O(1) for 32-bit int)
+space complexity:O(log n) (O(1) for 32-bit int)
+topic used/covered:Bit Manipulation, String

@@ -1,0 +1,17 @@
+======================================================
+Problem no:67
+problem name:Add Binary
+
+code:
+class Solution:
+    def addBinary(self, a: str, b: str) -> str:
+        f=int(a,2)
+        g=int(b,2)
+        l=f+g
+        o=bin(l)[2:]
+        return str(o)
+
+=-------------------------------------------------------------------------=
+time complexity:O(max(n, m)) (n = len(a), m = len(b))
+space complexity:O(max(n, m))
+topic used/covered:Math, String, Bit Manipulation

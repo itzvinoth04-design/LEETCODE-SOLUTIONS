@@ -1,0 +1,25 @@
+======================================================
+Problem no:151
+problem name:Reverse Words in a String
+
+code:
+class Solution:
+    def reverseWords(self, s: str) -> str:
+        a=s.split(" ")
+        d=""
+        for i in range(len(a)-1,-1,-1):
+            if(a[i]==""):
+                continue
+            elif(i!=0):
+                d+=a[i]+" "
+            else:
+                d+=a[i]
+        if(d[len(d)-1]==" "):
+            return d[:-1]
+        else:
+            return d
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:String

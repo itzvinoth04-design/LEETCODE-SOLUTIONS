@@ -1,0 +1,21 @@
+======================================================
+Problem no:434
+problem name:Number of Segments in a String
+
+code:
+class Solution:
+    def countSegments(self, s: str) -> int:
+        
+            a=s.split(" ")
+            c=0
+            for i in a:
+                if(i==""):
+                    c+=0
+                else:
+                    c+=1
+            return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:String

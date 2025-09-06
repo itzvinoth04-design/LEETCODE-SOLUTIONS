@@ -1,0 +1,19 @@
+======================================================
+Problem no:405
+problem name:Convert a Number to Hexadecimal
+
+code:
+class Solution:
+    def toHex(self, num: int) -> str:
+        a=num
+        if(num==0):
+            a=num
+        elif(num<0):
+            a+=2**32
+
+        return hex(a)[2:]
+
+=-------------------------------------------------------------------------=
+time complexity:O(1) (32-bit int; O(log |num|) general)
+space complexity:O(1) (32-bit int; O(log |num|) general)
+topic used/covered:Math, Bit Manipulation

@@ -1,0 +1,26 @@
+======================================================
+Problem no:3541
+problem name:Find Most Frequent Vowel and Consonant
+
+code:
+class Solution:
+    def maxFreqSum(self, s: str) -> int:
+        p=s.lower()
+        a=set(p)
+        m=0
+        u=0
+        for i in a:
+            if (i=='a' or i=='e' or i=='i' or i=='o' or i=='u'):
+                n=p.count(i)
+                if(n>m):
+                    m=n
+            else:
+                h=p.count(i)
+                if(h>u):
+                    u=h
+        return u+m
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (at most 26 unique lowercase letters scanned via count)
+space complexity:O(n)
+topic used/covered:String, Hash Set, Counting

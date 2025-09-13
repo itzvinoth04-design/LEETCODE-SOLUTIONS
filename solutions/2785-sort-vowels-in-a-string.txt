@@ -1,0 +1,27 @@
+======================================================
+Problem no:2785
+problem name:Sort Vowels in a String
+
+code:
+class Solution:
+    def sortVowels(self, s: str) -> str:
+        sa=""
+        temp=[]
+        p=s.lower()
+        for i in range(len(p)):
+            if (p[i]=='a' or p[i]=='e' or p[i]=='o' or p[i]=='i' or p[i]=='u'):
+                temp.append(s[i])
+        temp.sort()
+        j=0
+        for i in range(len(p)):
+            if (p[i]=='a' or p[i]=='e' or p[i]=='o' or p[i]=='i' or p[i]=='u'):
+                sa+=temp[j]
+                j+=1
+            else:
+                sa+=s[i]
+        return sa
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:String, Sorting

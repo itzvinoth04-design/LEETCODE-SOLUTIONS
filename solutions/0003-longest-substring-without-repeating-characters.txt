@@ -1,0 +1,28 @@
+======================================================
+Problem no:3
+problem name:Longest Substring Without Repeating Characters
+
+code:
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        n = ""        
+        c = 0         
+        temp = []     
+        a = s   
+        for i in range(len(a)):
+            if a[i] not in n:
+                n += a[i]
+                c += 1
+            else:
+                temp.append(c)       
+                index = n.index(a[i])
+                n = n[index + 1:]+a[i]
+                c = len(n)
+
+        temp.append(c)  
+        return max(temp)   
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * k) (n = len(s), k = charset size)
+space complexity:O(n)
+topic used/covered:String, Sliding Window

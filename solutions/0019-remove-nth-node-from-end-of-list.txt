@@ -1,0 +1,31 @@
+======================================================
+Problem no:19
+problem name:Remove Nth Node From End of List
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
+        temp=[]
+        a=head
+        while a:
+            temp.append(a.val)
+            a=a.next
+        h=len(temp)-n
+        temp.pop(h)
+        dummy = ListNode(0)
+        curr = dummy
+        for i in temp:
+            curr.next = ListNode(int(i))
+            curr = curr.next
+
+        return dummy.next
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = number of nodes)
+space complexity:O(n)
+topic used/covered:Linked List, Array

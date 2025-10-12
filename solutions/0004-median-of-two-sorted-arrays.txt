@@ -1,0 +1,24 @@
+======================================================
+Problem no:4
+problem name:Median of Two Sorted Arrays
+
+code:
+class Solution:
+    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
+        y=[]
+        for i in nums1:
+            y.append(i)
+        for j in nums2:
+            y.append(j)
+        f=sorted(y)
+        if(len(f)%2==0):
+            g=int((len(f))/2)
+            return (f[g]+f[g-1])/2
+        else:
+            g=int((len(f))/2)
+            return (f[g])
+
+=-------------------------------------------------------------------------=
+time complexity:O((m + n) log(m + n)) (m = len(nums1), n = len(nums2))
+space complexity:O(m + n)
+topic used/covered:Array, Sorting

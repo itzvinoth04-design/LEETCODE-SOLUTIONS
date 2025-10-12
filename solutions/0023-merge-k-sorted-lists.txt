@@ -1,0 +1,30 @@
+======================================================
+Problem no:23
+problem name:Merge k Sorted Lists
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
+        temp=[]
+        for i in lists:
+            a=i
+            while a:
+                temp.append(a.val)
+                a=a.next
+        temp.sort()
+        d=ListNode(0)
+        c=d
+        for i in temp:
+            c.next=ListNode(int(i))  
+            c=c.next
+        return d.next
+
+=-------------------------------------------------------------------------=
+time complexity:O(N log N) (N = total nodes)
+space complexity:O(N)
+topic used/covered:Linked List, Sorting, Array

@@ -1,0 +1,38 @@
+======================================================
+Problem no:445
+problem name:Add Two Numbers II
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        n=""
+        d=""
+        a=l1
+        while a:
+            n+=str((a.val))
+            a=a.next
+        b=l2
+        while b:
+            d+=str(b.val)
+            b=b.next
+        z=int(n)+int(d)
+        y=str(z)
+        temp=[]
+        for i in y:
+            temp.append(int(i))
+        d=ListNode(0)
+        c=d
+        for i in temp:
+            c.next=ListNode(int(i))
+            c=c.next
+        return d.next
+
+=-------------------------------------------------------------------------=
+time complexity:O((m + n)^2) (m, n = list lengths; big-int/string conversion)
+space complexity:O(m + n)
+topic used/covered:Linked List, Math, String

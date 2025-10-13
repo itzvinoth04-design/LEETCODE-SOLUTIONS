@@ -1,0 +1,16 @@
+======================================================
+Problem no:190
+problem name:Reverse Bits
+
+code:
+class Solution:
+    def reverseBits(self, n: int) -> int:
+        c=format(n,'032b')
+        f=c[::-1]
+        d=int((f),2)
+        return (d)
+
+=-------------------------------------------------------------------------=
+time complexity:O(1)
+space complexity:O(1)
+topic used/covered:Bit Manipulation, String

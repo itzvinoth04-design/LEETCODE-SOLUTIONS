@@ -1,0 +1,29 @@
+======================================================
+Problem no:504
+problem name:Base 7
+
+code:
+class Solution:
+    def convertToBase7(self, num: int) -> str:
+        r=""
+        if num==0:
+            return "0"
+        else:
+            c=0
+            if(num<0):
+                b=abs(num)
+                c=c+1
+            else:
+                b=num
+            while(b>0):
+                r=str(b%7)+r
+                b//=7
+            if(c==1):
+                return "-"+r
+            else:
+                return r
+
+=-------------------------------------------------------------------------=
+time complexity:O(log |num|)
+space complexity:O(log |num|)
+topic used/covered:Math, String

@@ -1,0 +1,21 @@
+======================================================
+Problem no:1154
+problem name:Day of the Year
+
+code:
+class Solution:
+    def dayOfYear(self, date: str) -> int:
+        a=[31,28,31,30,31,30,31,31,30,31,30,31]
+        b,c,d=date.split("-")
+        g=int(b)
+        if((g%4==0 and g%100!=0)or g%400==0):
+            a[1]=29
+        f=0
+        for i in range(0,int(c)-1):
+            f+=a[i]
+        return f+int(d)
+
+=-------------------------------------------------------------------------=
+time complexity:O(1)
+space complexity:O(1)
+topic used/covered:Math, String

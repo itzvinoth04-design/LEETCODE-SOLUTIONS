@@ -1,0 +1,21 @@
+======================================================
+Problem no:1281
+problem name:Subtract the Product and Sum of Digits of an Integer
+
+code:
+class Solution:
+    def subtractProductAndSum(self, n: int) -> int:
+        a=0
+        b=1
+        c=n
+        while c>0:
+            d=c%10
+            a+=d
+            b*=d
+            c//=10
+        return b-a
+
+=-------------------------------------------------------------------------=
+time complexity:O(log n)
+space complexity:O(1)
+topic used/covered:Math

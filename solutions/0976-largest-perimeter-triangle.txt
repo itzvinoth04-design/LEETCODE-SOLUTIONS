@@ -1,0 +1,21 @@
+======================================================
+Problem no:976
+problem name:Largest Perimeter Triangle
+
+code:
+class Solution:
+    def largestPerimeter(self, nums: List[int]) -> int:
+        max=0
+        num=sorted(nums, reverse=True)
+        for i in range(0,len(num)-2):
+            d=0
+            if((num[i+1]+num[i+2])>num[i]):
+                d=num[i]+num[i+1]+num[i+2]
+                if(d>max):
+                    max=d
+        return max
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting, Math

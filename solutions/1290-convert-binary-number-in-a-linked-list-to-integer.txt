@@ -1,0 +1,31 @@
+======================================================
+Problem no:1290
+problem name:Convert Binary Number in a Linked List to Integer
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def getDecimalValue(self, head: Optional[ListNode]) -> int:
+        e=""
+        a=head
+        while a:
+            e+=str(a.val)
+            a=a.next
+        d=e
+        l=0
+        if(len(d)==1 and d[0]=="0"):
+            return 0
+        else:
+            h=len(d)
+            for i in range(h):
+                l+=int(int(d[i]) *(2**(h-i-1)))
+            return l
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = number of nodes; O(n) for bounded length)
+space complexity:O(n)
+topic used/covered:Linked List, Math, String

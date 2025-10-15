@@ -1,0 +1,32 @@
+======================================================
+Problem no:203
+problem name:Remove Linked List Elements
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def removeElements(self, head: Optional[ListNode], val: int) -> Optional[ListNode]:
+        t=[]
+        a=head
+        while a:
+            if((a.val)==val):
+                a=a.next
+                continue
+            else:
+                t.append(a.val)
+                a=a.next
+        d=ListNode(0)
+        c=d
+        for i in t:
+            c.next=ListNode(i)
+            c=c.next
+        return d.next
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = number of nodes)
+space complexity:O(n)
+topic used/covered:Linked List, Array

@@ -1,0 +1,16 @@
+======================================================
+Problem no:389
+problem name:Find the Difference
+
+code:
+class Solution:
+    def findTheDifference(self, s: str, t: str) -> str:
+        for i in range(0,len(s)):
+            if(s[i] in t):
+                t=t.replace(s[i],"",1)
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = len(s))
+space complexity:O(n)
+topic used/covered:String

@@ -1,0 +1,25 @@
+======================================================
+Problem no:345
+problem name:Reverse Vowels of a String
+
+code:
+class Solution:
+    def reverseVowels(self, s: str) -> str:
+        r=[]
+        so=""
+        for i in s:
+            if(i=='a' or i=='e' or i=='i' or i=='o' or i=='u' or i=='A' or i=='E' or i=='I' or i=='O' or i=='U'):
+                r.append(i)
+        k=len(r)-1
+        for i in s:
+            if(i=='a' or i=='e' or i=='i' or i=='o' or i=='u' or i=='A' or i=='E' or i=='I' or i=='O' or i=='U'):
+                so+=str(r[k])
+                k-=1
+            else:
+                so+=i
+        return so
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:String, Array

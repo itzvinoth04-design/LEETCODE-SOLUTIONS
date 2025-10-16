@@ -1,0 +1,13 @@
+======================================================
+Problem no:709
+problem name:To Lower Case
+
+code:
+class Solution:
+    def toLowerCase(self, s: str) -> str:
+        return s.lower()
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:String

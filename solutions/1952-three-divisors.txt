@@ -1,0 +1,23 @@
+======================================================
+Problem no:1952
+problem name:Three Divisors
+
+code:
+class Solution:
+    def isThree(self, n: int) -> bool:
+        if(n<=2):
+            return False
+        else:
+            t=[]
+            for i in range(1,n+1):
+                if(n%i==0):
+                    t.append(i)
+            if(len(t)==3):
+                return True
+            else:
+                return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(sqrt(n)) (number of divisors of n)
+topic used/covered:Math, Array

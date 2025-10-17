@@ -1,0 +1,23 @@
+======================================================
+Problem no:2180
+problem name:Count Integers With Even Digit Sum
+
+code:
+class Solution:
+    def countEven(self, num: int) -> int:
+        c=0
+        for i in range(2,num+1):
+            a=i
+            d=0
+            while(a>0):
+                b=a%10
+                d+=b
+                a//=10
+            if(d%2==0):
+                c+=1
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(num * log(num))
+space complexity:O(1)
+topic used/covered:Math

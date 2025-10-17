@@ -1,0 +1,27 @@
+======================================================
+Problem no:1688
+problem name:Count of Matches in Tournament
+
+code:
+class Solution:
+    def numberOfMatches(self, n: int) -> int:
+        m=0
+        a=n
+        while(a>=1):
+            if(a==1):
+                break
+            elif(a%2!=0):
+                b=(a-1)//2
+                m+=b
+                c=((a-1)//2)+1
+            else:
+                b=a//2
+                m+=b
+                c=(a//2)
+            a=c
+        return m
+
+=-------------------------------------------------------------------------=
+time complexity:O(log n)
+space complexity:O(1)
+topic used/covered:Math, Simulation

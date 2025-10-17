@@ -1,0 +1,26 @@
+======================================================
+Problem no:3713
+problem name:Longest Balanced Substring I
+
+code:
+from collections import Counter
+
+class Solution:
+    def longestBalanced(self, s: str) -> int:
+        n = len(s)
+        max_len = 0
+        
+        for start in range(n):
+            freq = Counter()
+            for end in range(start, n):
+                freq[s[end]] += 1
+                values = list(freq.values())
+                if len(values) > 0 and all(v == values[0] for v in values):
+                    max_len = max(max_len, end - start + 1)
+        
+        return max_len
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2 * k) (n = len(s), k = distinct chars)
+space complexity:O(k) (k = distinct chars)
+topic used/covered:String, Hash Map, Enumeration

@@ -1,0 +1,19 @@
+======================================================
+Problem no:1835
+problem name:Find XOR Sum of All Pairs Bitwise AND
+
+code:
+class Solution:
+    def getXORSum(self, arr1: List[int], arr2: List[int]) -> int:
+        t=0
+        for i in arr1:
+            t=t^i
+        r=0
+        for i in arr2:
+            r=r^i
+        return t&r
+
+=-------------------------------------------------------------------------=
+time complexity:O(m + n) (m = len(arr1), n = len(arr2))
+space complexity:O(1)
+topic used/covered:Array, Bit Manipulation, Math

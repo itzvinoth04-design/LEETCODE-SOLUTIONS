@@ -1,0 +1,22 @@
+======================================================
+Problem no:2119
+problem name:A Number After a Double Reversal
+
+code:
+class Solution:
+    def isSameAfterReversals(self, num: int) -> bool:
+        a=str(num)
+        b=a[::-1]
+        c=int(b)
+        d=str(c)
+        e=d[::-1]
+        f=int(e)
+        if(f==num):
+            return True
+        else:
+            return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(log |num|)
+space complexity:O(log |num|)
+topic used/covered:Math, String

@@ -1,0 +1,22 @@
+======================================================
+Problem no:1812
+problem name:Determine Color of a Chessboard Square
+
+code:
+class Solution:
+    def squareIsWhite(self, coordinates: str) -> bool:
+        a=['a','c','e','g']
+        b=['b','d','f','h']
+        if((coordinates[0] in a) and int(coordinates[1])%2==0):
+            return True
+        elif((coordinates[0] in a) and int(coordinates[1])%2!=0):
+            return False
+        elif((coordinates[0] in b) and int(coordinates[1])%2==0):
+            return False
+        else:
+            return True
+
+=-------------------------------------------------------------------------=
+time complexity:O(1)
+space complexity:O(1)
+topic used/covered:Math, String

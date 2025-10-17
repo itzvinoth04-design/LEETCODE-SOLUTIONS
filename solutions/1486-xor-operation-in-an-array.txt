@@ -1,0 +1,17 @@
+======================================================
+Problem no:1486
+problem name:XOR Operation in an Array
+
+code:
+class Solution:
+    def xorOperation(self, n: int, start: int) -> int:
+        r=0
+        for i in range(0,n):
+            a=start+(2*i)
+            r=r^a
+        return r
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Bit Manipulation, Math

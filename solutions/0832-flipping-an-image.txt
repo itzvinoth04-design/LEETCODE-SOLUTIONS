@@ -1,0 +1,23 @@
+======================================================
+Problem no:832
+problem name:Flipping an Image
+
+code:
+class Solution:
+    def flipAndInvertImage(self, image: List[List[int]]) -> List[List[int]]:
+        m=[]
+        for i in image:
+            t=i[::-1]
+            m.append(t)
+        for i in range(len(m)):
+            for j in range(len(m[i])):
+                if(m[i][j]==1):
+                    m[i][j]=0
+                else:
+                    m[i][j]=1
+        return m
+
+=-------------------------------------------------------------------------=
+time complexity:O(m * n) (m = rows, n = cols)
+space complexity:O(m * n)
+topic used/covered:Matrix, Array, Simulation

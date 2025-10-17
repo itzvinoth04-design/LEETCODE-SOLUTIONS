@@ -1,0 +1,50 @@
+======================================================
+Problem no:3715
+problem name:Sum of Perfect Square Ancestors
+
+code:
+from collections import Counter
+from typing import List
+
+class Solution:
+    def sumOfAncestors(self, n: int, edges: List[List[int]], nums: List[int]) -> int:
+        tree = [[] for _ in range(n)]
+        for u, v in edges:
+            tree[u].append(v)
+            tree[v].append(u)
+
+        def get_odd_prime_factors(num):
+            parity_primes = {}
+            d = 2
+            while d * d <= num:
+                count = 0
+                while num % d == 0:
+                    num //= d
+                    count ^= 1
+                if count:
+                    parity_primes[d] = 1
+                d += 1
+            if num > 1:
+                parity_primes[num] = 1
+            return frozenset(parity_primes.keys())
+
+        parity_vectors = [get_odd_prime_factors(num) for num in nums]
+        total = [0]
+        path_counter = Counter()
+
+        def dfs(node, parent):
+            current_parity = parity_vectors[node]
+            total[0] += path_counter[current_parity]
+            path_counter[current_parity] += 1
+            for child in tree[node]:
+                if child != parent:
+                    dfs(child, node)
+            path_counter[current_parity] -= 1
+
+        dfs(0, -1)
+        return total[0]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * sqrt(M)) (n = nodes, M = max(nums))
+space complexity:O(n * log M) (parity sets + O(n) tree & recursion stack)
+topic used/covered:Tree, DFS, Hash Map, Math, Number Theory

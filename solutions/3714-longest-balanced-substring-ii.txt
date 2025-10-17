@@ -1,0 +1,85 @@
+======================================================
+Problem no:3714
+problem name:Longest Balanced Substring II
+
+code:
+from collections import defaultdict
+
+class Solution:
+    def longestBalanced(self, s: str) -> int:
+        
+        max_len = 0
+        n = len(s)
+
+        def solve_two_chars(s, x, y, z):
+           
+            current_max = 0
+            last_z_index = -1
+            
+            for i in range(n + 1):
+                if i == n or s[i] == z:
+                    if i > last_z_index + 1:
+                        segment = s[last_z_index + 1 : i]
+                        
+                        diff_map = {0: -1} 
+                        count_x = 0
+                        count_y = 0
+                        
+                        for k, char in enumerate(segment):
+                            if char == x:
+                                count_x += 1
+                            elif char == y:
+                                count_y += 1
+                            
+                            diff = count_x - count_y
+                            
+                            if diff in diff_map:
+                                current_max = max(current_max, k - diff_map[diff])
+                            else:
+                                diff_map[diff] = k
+                    
+                    last_z_index = i
+            return current_max
+
+        def solve_three_chars(s):
+          
+            state_map = {(0, 0): -1} 
+            current_max = 0
+            count_a, count_b, count_c = 0, 0, 0
+            
+            for i, char in enumerate(s):
+                if char == 'a': count_a += 1
+                elif char == 'b': count_b += 1
+                else: count_c += 1
+                
+                # State: (D_ab, D_bc)
+                current_state = (count_a - count_b, count_b - count_c)
+                
+                if current_state in state_map:
+                    current_max = max(current_max, i - state_map[current_state])
+                else:
+                    state_map[current_state] = i
+                    
+            return current_max
+
+        if n > 0:
+            current_len = 0
+            for i in range(n):
+                if i == 0 or s[i] == s[i-1]:
+                    current_len += 1
+                else:
+                    max_len = max(max_len, current_len)
+                    current_len = 1
+            max_len = max(max_len, current_len) 
+        max_len = max(max_len, solve_two_chars(s, 'a', 'b', 'c'))
+        max_len = max(max_len, solve_two_chars(s, 'a', 'c', 'b'))
+        max_len = max(max_len, solve_two_chars(s, 'b', 'c', 'a'))
+
+        max_len = max(max_len, solve_three_chars(s))
+        
+        return max_len
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:String, Prefix Sum, Hash Map

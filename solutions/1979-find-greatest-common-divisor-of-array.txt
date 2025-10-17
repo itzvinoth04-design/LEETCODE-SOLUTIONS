@@ -1,0 +1,15 @@
+======================================================
+Problem no:1979
+problem name:Find Greatest Common Divisor of Array
+
+code:
+class Solution:
+    def findGCD(self, nums: List[int]) -> int:
+        a=max(nums)
+        b=min(nums)
+        return math.gcd(b,a)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + log(min(nums)))
+space complexity:O(1)
+topic used/covered:Array, Math

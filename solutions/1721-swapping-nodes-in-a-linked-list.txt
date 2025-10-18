@@ -1,0 +1,31 @@
+======================================================
+Problem no:1721
+problem name:Swapping Nodes in a Linked List
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def swapNodes(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
+        t=[]
+        a=head
+        while a:
+            t.append(a.val)
+            a=a.next
+        temp=t[k-1]
+        t[k-1]=t[-k]
+        t[-k]=temp
+        d=ListNode(0)
+        c=d
+        for i in t:
+            c.next=ListNode(i)
+            c=c.next
+        return d.next
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = number of nodes)
+space complexity:O(n)
+topic used/covered:Linked List, Array

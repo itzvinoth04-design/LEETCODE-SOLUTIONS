@@ -1,0 +1,21 @@
+======================================================
+Problem no:1941
+problem name:Check if All Characters Have Equal Number of Occurrences
+
+code:
+class Solution:
+    def areOccurrencesEqual(self, s: str) -> bool:
+        a=set(s)
+        t=[]
+        for i in a:
+            t.append(s.count(i))
+        b=set(t)
+        if(len(b)==1):
+            return True
+        else:
+            return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * k) (n = len(s), k = unique chars)
+space complexity:O(k) (k = unique chars)
+topic used/covered:String, Hash Set, Counting

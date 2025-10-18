@@ -1,0 +1,23 @@
+======================================================
+Problem no:747
+problem name:Largest Number At Least Twice of Others
+
+code:
+class Solution:
+    def dominantIndex(self, nums: List[int]) -> int:
+        t=max(nums)
+        s=nums.index(t)
+        d=0
+        for i in range(len(nums)):
+            if(i!=s and (nums[i]*2)<=(t)):
+                d+=1
+            
+        if(d==len(nums)-1):
+            return s
+        else:
+            return -1
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Linear Search

@@ -1,0 +1,35 @@
+======================================================
+Problem no:2095
+problem name:Delete the Middle Node of a Linked List
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def deleteMiddle(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        t=[]
+        a=head
+        while a:
+            t.append(a.val)
+            a=a.next
+        b=(len(t))//2
+        r=[]
+        for i in range(len(t)):
+            if(i==b):
+                continue
+            else:
+                r.append(t[i])
+        d=ListNode(0)
+        c=d
+        for i in r:
+            c.next=ListNode(i)
+            c=c.next
+        return d.next
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = number of nodes)
+space complexity:O(n)
+topic used/covered:Linked List, Array

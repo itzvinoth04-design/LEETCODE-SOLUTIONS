@@ -1,0 +1,26 @@
+======================================================
+Problem no:884
+problem name:Uncommon Words from Two Sentences
+
+code:
+class Solution:
+    def uncommonFromSentences(self, s1: str, s2: str) -> List[str]:
+        t=[]
+        s1=s1.split()
+        s2=s2.split()
+        for i in s1:
+            if(s1.count(i)==1 and (i not in s2)):
+                t.append(str(i))
+            else:
+                continue
+        for i in s2:
+            if(s2.count(i)==1 and (i not in s1)):
+                t.append(str(i))
+            else:
+                continue
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O((w1 + w2)^2) (w1, w2 = word counts)
+space complexity:O(n) (n = len(s1) + len(s2))
+topic used/covered:String, Array, Linear Search

@@ -1,0 +1,34 @@
+======================================================
+Problem no:2807
+problem name:Insert Greatest Common Divisors in Linked List
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def insertGreatestCommonDivisors(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        t=[]
+        r=[]
+        a=head
+        while a:
+            t.append(a.val)
+            a=a.next
+        for i in range(len(t)-1):
+            r.append(t[i])
+            d=math.gcd(t[i],t[i+1])
+            r.append(d)
+        r.append(t[len(t)-1])
+        d=ListNode(0)
+        c=d
+        for i in r:
+            c.next=ListNode(i)
+            c=c.next
+        return d.next
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * log M) (n = number of nodes, M = max node value)
+space complexity:O(n)
+topic used/covered:Linked List, Array, Math

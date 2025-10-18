@@ -1,0 +1,23 @@
+======================================================
+Problem no:744
+problem name:Find Smallest Letter Greater Than Target
+
+code:
+class Solution:
+    def nextGreatestLetter(self, letters: List[str], target: str) -> str:
+        a=ord(target)
+        c=0
+        b=set(letters)
+        d=sorted(b)
+        for i in d:
+            if(ord(i)>a):
+                return str(i)
+                c+=1
+                break
+        if(c==0):
+            return letters[0]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + k log k) (n = len(letters), k = unique letters)
+space complexity:O(k) (k = unique letters)
+topic used/covered:Array, Hash Set, Sorting

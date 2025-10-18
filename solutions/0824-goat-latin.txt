@@ -1,0 +1,30 @@
+======================================================
+Problem no:824
+problem name:Goat Latin
+
+code:
+class Solution:
+    def toGoatLatin(self, sentence: str) -> str:
+        s=""
+        sentence=sentence.split()
+        for i in range(len(sentence)):
+            d=sentence[i]
+            h=d[0]
+            a=d[0].lower()
+            g=""
+            if(a=='a' or a=='i' or a=='e' or a=='o' or a=='u'):
+                g+=d+"ma"
+            else:
+                g+=d[1:]+h+"ma"
+            for j in range(i+1):
+                g+="a"
+            if(i==len(sentence)-1):
+                s+=g
+            else:
+                s+=g+" "
+        return s
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + w^2) (n = len(sentence), w = number of words)
+space complexity:O(n + w^2)
+topic used/covered:String, Simulation

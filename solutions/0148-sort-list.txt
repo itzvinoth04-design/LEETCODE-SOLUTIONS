@@ -1,0 +1,29 @@
+======================================================
+Problem no:148
+problem name:Sort List
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def sortList(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        t=[]
+        a=head
+        while a:
+            t.append(a.val)
+            a=a.next
+        t.sort()
+        d=ListNode(0)
+        c=d
+        for i in t:
+            c.next=ListNode(i)
+            c=c.next
+        return d.next
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n) (n = number of nodes)
+space complexity:O(n)
+topic used/covered:Linked List, Sorting, Array

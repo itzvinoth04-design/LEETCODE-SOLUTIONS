@@ -1,0 +1,30 @@
+======================================================
+Problem no:922
+problem name:Sort Array By Parity II
+
+code:
+class Solution:
+    def sortArrayByParityII(self, nums: List[int]) -> List[int]:
+        o=[]
+        e=[]
+        for i in nums:
+            if(i%2==0):
+                e.append(i)
+            else:
+                o.append(i)
+        new=[]
+        o1=0
+        e1=0
+        for i in range(len(nums)):
+            if(i%2!=0):
+                new.append(o[o1])
+                o1+=1
+            else:
+                new.append(e[e1])
+                e1+=1
+        return new
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array, Simulation

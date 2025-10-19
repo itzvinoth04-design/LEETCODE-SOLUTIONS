@@ -1,0 +1,18 @@
+======================================================
+Problem no:1051
+problem name:Height Checker
+
+code:
+class Solution:
+    def heightChecker(self, heights: List[int]) -> int:
+        e=sorted(heights)
+        c=0
+        for i in range(len(e)):
+            if(heights[i]!=e[i]):
+                c+=1
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting

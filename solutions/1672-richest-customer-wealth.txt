@@ -1,0 +1,27 @@
+======================================================
+Problem no:1672
+problem name:Richest Customer Wealth
+
+code:
+class Solution {
+    public int maximumWealth(int[][] accounts) {
+        int a=accounts.length;
+        int b=accounts[0].length;
+        int[] r=new int[a];
+        int m=0;
+        for(int i=0;i<a;i++){
+            for(int j=0;j<b;j++){
+                r[i]+=accounts[i][j];
+            }
+            if(r[i]>m){
+                m=r[i];
+            }
+        }
+    return m;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(m * n) (m = customers, n = accounts per customer)
+space complexity:O(m)
+topic used/covered:Array, Matrix

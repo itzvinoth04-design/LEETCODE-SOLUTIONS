@@ -1,0 +1,28 @@
+======================================================
+Problem no:2022
+problem name:Convert 1D Array Into 2D Array
+
+code:
+class Solution {
+    public int[][] construct2DArray(int[] original, int m, int n) {
+        int b=0;
+        if((original.length)==(m*n)){
+            int[][] mat=new int[m][n];
+            for(int i=0;i<m;i++){
+                for(int j=0;j<n;j++){
+                    mat[i][j]=original[b];
+                    b+=1;
+                }
+            }
+            return mat;
+        }
+        else{
+            return new int[0][0];
+        }
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(m * n) (m = rows, n = columns)
+space complexity:O(1) auxiliary (O(m * n) output)
+topic used/covered:Array, Matrix, Simulation

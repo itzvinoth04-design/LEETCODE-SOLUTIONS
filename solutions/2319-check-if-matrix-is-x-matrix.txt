@@ -1,0 +1,30 @@
+======================================================
+Problem no:2319
+problem name:Check if Matrix Is X-Matrix
+
+code:
+class Solution {
+    public boolean checkXMatrix(int[][] grid) {
+        int a=grid.length;
+        for(int i=0;i<a;i++){
+            for(int j=0;j<a;j++){
+                if(i==j || i+j==a-1){
+                    if(grid[i][j]==0){
+                        return false;
+                    }
+                }
+                else{
+                    if(grid[i][j]!=0){
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = matrix dimension)
+space complexity:O(1)
+topic used/covered:Array, Matrix

@@ -1,0 +1,16 @@
+======================================================
+Problem no:977
+problem name:Squares of a Sorted Array
+
+code:
+class Solution:
+    def sortedSquares(self, nums: List[int]) -> List[int]:
+        p=[]
+        for i in nums:
+            p.append(i*i)
+        return sorted(p)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting

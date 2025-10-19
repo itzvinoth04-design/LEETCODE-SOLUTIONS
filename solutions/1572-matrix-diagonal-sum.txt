@@ -1,0 +1,45 @@
+======================================================
+Problem no:1572
+problem name:Matrix Diagonal Sum
+
+code:
+class Solution {
+    public int diagonalSum(int[][] mat) {
+        int a=mat.length;
+        int c=0;
+        if(a%2!=0){
+            int b=(a-1)/2;
+            for(int i=0;i<a;i++){
+                for(int j=0;j<a;j++){
+                    if(i==b && j==b){
+                        continue;
+                    }
+                    else if(i==j){
+                        c+=mat[i][j];
+                    }
+                }
+            }
+            for(int i=0;i<a;i++){
+                c+=mat[i][a-1-i];
+            }
+        }
+        else{
+            for(int i=0;i<a;i++){
+                for(int j=0;j<a;j++){ 
+                    if(i==j){
+                        c+=mat[i][j];
+                    }
+                }
+            }
+            for(int i=0;i<a;i++){
+                c+=mat[i][a-1-i];
+            }
+        }
+        return c;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = matrix dimension)
+space complexity:O(1)
+topic used/covered:Array, Matrix

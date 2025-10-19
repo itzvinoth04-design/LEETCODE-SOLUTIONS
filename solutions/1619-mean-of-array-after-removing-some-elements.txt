@@ -1,0 +1,24 @@
+======================================================
+Problem no:1619
+problem name:Mean of Array After Removing Some Elements
+
+code:
+class Solution:
+    def trimMean(self, arr: List[int]) -> float:
+        arr.sort()
+        p=(len(arr))//20
+        for i in range(p):
+            a=min(arr)
+            b=max(arr)
+            arr.remove(a)
+            arr.remove(b)
+        l=len(arr)
+        s=0
+        for i in arr:
+            s+=i
+        return s/l
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(n)
+topic used/covered:Array, Sorting, Simulation

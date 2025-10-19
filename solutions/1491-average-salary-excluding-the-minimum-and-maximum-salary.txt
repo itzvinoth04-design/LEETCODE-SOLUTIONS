@@ -1,0 +1,21 @@
+======================================================
+Problem no:1491
+problem name:Average Salary Excluding the Minimum and Maximum Salary
+
+code:
+class Solution:
+    def average(self, salary: List[int]) -> float:
+        a=min(salary)
+        b=max(salary)
+        salary.remove(a)
+        salary.remove(b)
+        r=len(salary)
+        s=0
+        for i in salary:
+            s+=i
+        return s/r
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Math

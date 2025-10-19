@@ -1,0 +1,25 @@
+======================================================
+Problem no:1200
+problem name:Minimum Absolute Difference
+
+code:
+class Solution:
+    def minimumAbsDifference(self, arr: List[int]) -> List[List[int]]:
+        mi=1000
+        arr.sort()
+        for i in range(len(arr)-1):
+                a=abs(arr[i]-arr[i+1])
+                if(a<mi):
+                    mi=a
+        t=[]
+        l=sorted(arr)
+        for i in range(len(l)-1):
+            b=abs(l[i]-l[i+1])
+            if(b==mi):
+                t.append([l[i],l[i+1]])
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting

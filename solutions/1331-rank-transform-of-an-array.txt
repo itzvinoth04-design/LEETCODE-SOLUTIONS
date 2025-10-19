@@ -1,0 +1,22 @@
+======================================================
+Problem no:1331
+problem name:Rank Transform of an Array
+
+code:
+class Solution:
+    def arrayRankTransform(self, arr: List[int]) -> List[int]:
+        o=set(arr)
+        l=list(o)
+        l.sort()
+        t={}
+        for i in range(len(l)):
+            t[l[i]]=i+1
+        r=[]
+        for i in range(len(arr)):
+            r.append(t[arr[i]])
+        return r
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Hash Map, Hash Set, Sorting

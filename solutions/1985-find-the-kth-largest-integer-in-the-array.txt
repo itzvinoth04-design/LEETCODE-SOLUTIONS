@@ -1,0 +1,17 @@
+======================================================
+Problem no:1985
+problem name:Find the Kth Largest Integer in the Array
+
+code:
+class Solution:
+    def kthLargestNumber(self, nums: List[str], k: int) -> str:
+        l=[]
+        for i in nums:
+            l.append(int(i))
+        l.sort()
+        return str(l[-k])
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * m * (m + log n)) (n = array length, m = max digits)
+space complexity:O(n * m)
+topic used/covered:Array, String, Sorting

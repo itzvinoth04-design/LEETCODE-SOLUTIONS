@@ -1,0 +1,13 @@
+======================================================
+Problem no:912
+problem name:Sort an Array
+
+code:
+class Solution:
+    def sortArray(self, nums: List[int]) -> List[int]:
+        return sorted(nums)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting

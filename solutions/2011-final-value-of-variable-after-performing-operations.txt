@@ -1,0 +1,19 @@
+======================================================
+Problem no:2011
+problem name:Final Value of Variable After Performing Operations
+
+code:
+class Solution:
+    def finalValueAfterOperations(self, operations: List[str]) -> int:
+        c=0
+        for i in operations:
+            if(i=="--X" or i=="X--"):
+                c-=1
+            else:
+                c+=1
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, String, Simulation

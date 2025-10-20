@@ -1,0 +1,23 @@
+======================================================
+Problem no:1550
+problem name:Three Consecutive Odds
+
+code:
+class Solution:
+    def threeConsecutiveOdds(self, arr: List[int]) -> bool:
+        if(len(arr)<3):
+            return False
+        else:
+            c=0
+            for i in range(len(arr)-2):
+                if(arr[i]%2!=0 and arr[i+1]%2!=0 and arr[i+2]%2!=0):
+                    c+=1
+            if(c!=0):
+                return True
+            else:
+                return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array

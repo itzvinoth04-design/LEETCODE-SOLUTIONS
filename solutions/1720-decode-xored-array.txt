@@ -1,0 +1,18 @@
+======================================================
+Problem no:1720
+problem name:Decode XORed Array
+
+code:
+class Solution:
+    def decode(self, encoded: List[int], first: int) -> List[int]:
+        t=[]
+        t.append(first)
+        for i in range(len(encoded)):
+            a=abs(encoded[i]^t[i])
+            t.append(a)
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = length of encoded)
+space complexity:O(1) auxiliary (O(n) output)
+topic used/covered:Array, Bit Manipulation

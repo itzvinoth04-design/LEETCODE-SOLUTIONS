@@ -1,0 +1,21 @@
+======================================================
+Problem no:811
+problem name:Subdomain Visit Count
+
+code:
+class Solution:
+    def subdomainVisits(self, cpdomains: List[str]) -> List[str]:
+        domain_count = {}
+        for entry in cpdomains:
+            count, domain = entry.split()
+            count = int(count)
+            parts = domain.split('.')
+            for i in range(len(parts)):
+                subdomain = '.'.join(parts[i:])
+                domain_count[subdomain] = domain_count.get(subdomain, 0) + count
+        return [f"{cnt} {dom}" for dom, cnt in domain_count.items()]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * L) (n = entries count, L = max domain length)
+space complexity:O(n * L)
+topic used/covered:Array, Hash Map, String, Counting

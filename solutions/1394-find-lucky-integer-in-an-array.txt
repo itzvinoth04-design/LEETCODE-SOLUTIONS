@@ -1,0 +1,21 @@
+======================================================
+Problem no:1394
+problem name:Find Lucky Integer in an Array
+
+code:
+class Solution:
+    def findLucky(self, arr: List[int]) -> int:
+        a=set(arr)
+        t=[]
+        for i in a:
+            if(arr.count(i)==i):
+                t.append(i)
+        if(len(t)>0):
+            return max(t)
+        else:
+            return -1
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(n)
+topic used/covered:Array, Hash Set, Counting

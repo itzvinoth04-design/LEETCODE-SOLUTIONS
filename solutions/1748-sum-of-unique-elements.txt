@@ -1,0 +1,20 @@
+======================================================
+Problem no:1748
+problem name:Sum of Unique Elements
+
+code:
+class Solution:
+    def sumOfUnique(self, nums: List[int]) -> int:
+        a=set(nums)
+        t=[]
+        for i in a:
+            if(nums.count(i)>1):
+                continue
+            else:
+                t.append(i)
+        return sum(t)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(n)
+topic used/covered:Array, Hash Set, Counting

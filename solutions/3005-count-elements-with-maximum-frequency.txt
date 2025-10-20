@@ -1,0 +1,18 @@
+======================================================
+Problem no:3005
+problem name:Count Elements With Maximum Frequency
+
+code:
+class Solution:
+    def maxFrequencyElements(self, nums: List[int]) -> int:
+        t=[]
+        for i in nums:
+            t.append(nums.count(i))
+        a=max(t)
+        b=t.count(a)
+        return b
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(n)
+topic used/covered:Array, Counting

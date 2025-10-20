@@ -1,0 +1,18 @@
+======================================================
+Problem no:961
+problem name:N-Repeated Element in Size 2N Array
+
+code:
+class Solution:
+    def repeatedNTimes(self, nums: List[int]) -> int:
+        a=len(nums)
+        b=a//2
+        c=set(nums)
+        for i in c:
+            if(nums.count(i)==b):
+                return i
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = array length)
+space complexity:O(n)
+topic used/covered:Array, Hash Set, Counting

@@ -1,0 +1,23 @@
+======================================================
+Problem no:3423
+problem name:Maximum Difference Between Adjacent Elements in a Circular Array
+
+code:
+class Solution:
+    def maxAdjacentDistance(self, nums: List[int]) -> int:
+        m=-1
+        for i in range(len(nums)):
+            if(i==len(nums)-1):
+                a=abs(nums[i]-nums[0])
+                if(a>m):
+                    m=a
+            else:
+                b=abs(nums[i]-nums[i+1])
+                if(b>m):
+                    m=b
+        return m
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array

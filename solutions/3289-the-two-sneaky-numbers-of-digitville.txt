@@ -1,0 +1,20 @@
+======================================================
+Problem no:3289
+problem name:The Two Sneaky Numbers of Digitville
+
+code:
+class Solution:
+    def getSneakyNumbers(self, nums: List[int]) -> List[int]:
+        a=set(nums)
+        b=list(a)
+        b.sort()
+        t=[]
+        for i in b:
+            if(nums.count(i)==2):
+                t.append(i)
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(n)
+topic used/covered:Array, Hash Set, Sorting, Counting

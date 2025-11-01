@@ -1,0 +1,33 @@
+======================================================
+Problem no:3217
+problem name:Delete Nodes From Linked List Present in Array
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def modifiedList(self, nums: List[int], head: Optional[ListNode]) -> Optional[ListNode]:
+        r=[]
+        b=head
+        f=set(nums)
+        while b:
+            if((b.val) in f):
+                b=b.next
+                continue
+            else:
+                r.append(b.val)
+                b=b.next
+        d=ListNode(0)
+        c=d
+        for i in r:
+            c.next=ListNode(i)
+            c=c.next
+        return d.next
+
+=-------------------------------------------------------------------------=
+time complexity:O(m + n) (m = len(nums), n = linked list length)
+space complexity:O(m + n)
+topic used/covered:Linked List, Array, Hash Set

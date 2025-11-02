@@ -1,0 +1,17 @@
+======================================================
+Problem no:3688
+problem name:Bitwise OR of Even Numbers in an Array
+
+code:
+class Solution:
+    def evenNumberBitwiseORs(self, nums: List[int]) -> int:
+        a=0
+        for i in nums:
+            if(i%2==0):
+                a=a|i
+        return a
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Bit Manipulation

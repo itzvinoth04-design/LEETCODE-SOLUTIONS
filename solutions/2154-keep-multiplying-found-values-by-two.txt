@@ -1,0 +1,20 @@
+======================================================
+Problem no:2154
+problem name:Keep Multiplying Found Values by Two
+
+code:
+class Solution:
+    def findFinalValue(self, nums: List[int], original: int) -> int:
+        a=original
+        while(True):
+            if(a in nums):
+                b=a*2
+            else:
+                break
+            a=b
+        return a
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * min(n, log M)) (n = len(nums), M = max(nums))
+space complexity:O(1)
+topic used/covered:Array, Simulation, Linear Search

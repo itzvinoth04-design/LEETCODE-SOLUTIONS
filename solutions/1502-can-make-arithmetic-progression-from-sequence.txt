@@ -1,0 +1,22 @@
+======================================================
+Problem no:1502
+problem name:Can Make Arithmetic Progression From Sequence
+
+code:
+class Solution:
+    def canMakeArithmeticProgression(self, arr: List[int]) -> bool:
+        arr.sort()
+        t=[]
+        for i in range(0,len(arr)-1):
+            c=arr[i]-arr[i+1]
+            t.append(c)
+        d=set(t)
+        if(len(d)==1):
+            return True
+        else:
+            return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting, Hash Set

@@ -1,0 +1,17 @@
+======================================================
+Problem no:3190
+problem name:Find Minimum Operations to Make All Elements Divisible by Three
+
+code:
+class Solution:
+    def minimumOperations(self, nums: List[int]) -> int:
+        c=0
+        for i in nums:
+            if(i%3!=0):
+                c+=1
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Math

@@ -1,0 +1,28 @@
+======================================================
+Problem no:2485
+problem name:Find the Pivot Integer
+
+code:
+class Solution:
+    def pivotInteger(self, n: int) -> int:
+        
+        for i in range(1,n+1):
+            a=0
+            b=0
+            for j in range(1,n+1):
+                if(j==i):
+                    a+=i
+                    b+=i
+                elif(j<i):
+                    a+=j
+                else:
+                    b+=j
+            if(a==b):
+                return i
+                break
+        return -1
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(1)
+topic used/covered:Math, Brute Force

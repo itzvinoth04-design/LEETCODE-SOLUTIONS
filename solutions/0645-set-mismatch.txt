@@ -1,0 +1,22 @@
+======================================================
+Problem no:645
+problem name:Set Mismatch
+
+code:
+class Solution:
+    def findErrorNums(self, nums: List[int]) -> List[int]:
+        t=[]
+
+        for i in nums:
+            if(nums.count(i)>=2):
+                t.append(i)
+                break
+        for i in range(1,len(nums)+1):
+            if(i not in nums):
+                t.append(i)
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(1)
+topic used/covered:Array, Brute Force

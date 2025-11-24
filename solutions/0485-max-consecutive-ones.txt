@@ -1,0 +1,24 @@
+======================================================
+Problem no:485
+problem name:Max Consecutive Ones
+
+code:
+class Solution:
+    def findMaxConsecutiveOnes(self, nums: List[int]) -> int:
+        c=0
+        m=0
+        for i in nums:
+            if(i==1):
+                c+=1
+                if(c>m):
+                    m=c
+                else:
+                    m=m
+            else:
+                c=0
+        return m
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array

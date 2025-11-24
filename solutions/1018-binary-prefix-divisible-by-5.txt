@@ -1,0 +1,21 @@
+======================================================
+Problem no:1018
+problem name:Binary Prefix Divisible By 5
+
+code:
+class Solution:
+    def prefixesDivBy5(self, nums: List[int]) -> List[bool]:
+        t=[]
+        a=0
+        for i in range(0,len(nums)):
+            a=(a*2)+nums[i]
+            if(a%5==0):
+                t.append(True)
+            else:
+                t.append(False)
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (arbitrary-precision integer arithmetic without modulo)
+space complexity:O(n)
+topic used/covered:Array, Math, Bit Manipulation

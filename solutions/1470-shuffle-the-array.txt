@@ -1,0 +1,24 @@
+======================================================
+Problem no:1470
+problem name:Shuffle the Array
+
+code:
+class Solution:
+    def shuffle(self, nums: List[int], n: int) -> List[int]:
+        f=[]
+        s=[]
+        final=[]
+        for i in range(0,len(nums)):
+            if(i<n):
+                f.append(nums[i])
+            else:
+                s.append(nums[i])
+        for i in range(0,n):
+            final.append(f[i])  
+            final.append(s[i])
+        return final
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (input length 2n)
+space complexity:O(n)
+topic used/covered:Array

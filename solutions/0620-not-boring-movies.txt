@@ -1,0 +1,16 @@
+======================================================
+Problem no:620
+problem name:Not Boring Movies
+
+code:
+# Write your MySQL query statement below
+SELECT *
+FROM Cinema
+WHERE id % 2 = 1      
+  AND description != 'boring'   
+ORDER BY rating DESC;       
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n) (n = rows in Cinema)
+space complexity:O(n)
+topic used/covered:SQL, Filtering, Sorting

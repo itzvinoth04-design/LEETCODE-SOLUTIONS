@@ -1,0 +1,14 @@
+======================================================
+Problem no:181
+problem name:Employees Earning More Than Their Managers
+
+code:
+# Write your MySQL query statement below
+SELECT NAME AS EMPLOYEE
+FROM EMPLOYEE E
+WHERE E.SALARY > (SELECT SALARY FROM EMPLOYEE M WHERE E.MANAGERID=M.ID)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (O(n) with index on ID)
+space complexity:O(1)
+topic used/covered:SQL, Correlated Subquery

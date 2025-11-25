@@ -1,0 +1,14 @@
+======================================================
+Problem no:584
+problem name:Find Customer Referee
+
+code:
+# Write your MySQL query statement below
+SELECT NAME AS NAME 
+FROM CUSTOMER C
+WHERE C.REFEREE_ID!=2 OR C.REFEREE_ID IS NULL;
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = rows in Customer)
+space complexity:O(1)
+topic used/covered:SQL, Filtering, NULL Handling

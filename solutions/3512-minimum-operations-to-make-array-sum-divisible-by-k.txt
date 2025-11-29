@@ -1,0 +1,24 @@
+======================================================
+Problem no:3512
+problem name:Minimum Operations to Make Array Sum Divisible by K
+
+code:
+class Solution:
+    def minOperations(self, nums: List[int], k: int) -> int:
+        ca=0
+        a=sum(nums)
+        b=max(nums)
+        c=nums.index(b)
+        for i in range(100):
+            a=sum(nums)
+            if(a%k==0):
+                break
+            else:
+                nums[c]=nums[c]-1
+                ca+=1
+        return ca
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (bounded 100-iteration loop calling sum(nums))
+space complexity:O(1)
+topic used/covered:Array, Math, Simulation

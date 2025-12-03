@@ -1,0 +1,15 @@
+======================================================
+Problem no:182
+problem name:Duplicate Emails
+
+code:
+# Write your MySQL query statement below
+SELECT DISTINCT E.EMAIL
+FROM PERSON E
+GROUP BY E.EMAIL
+HAVING COUNT(E.EMAIL)>=2;
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (hash aggregation over n rows in Person)
+space complexity:O(n)
+topic used/covered:SQL, GROUP BY, HAVING, Aggregation

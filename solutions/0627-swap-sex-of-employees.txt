@@ -1,0 +1,17 @@
+======================================================
+Problem no:627
+problem name:Swap Sex of Employees
+
+code:
+# Write your MySQL query statement below
+UPDATE SALARY S
+SET S.SEX=
+CASE
+WHEN S.SEX='m' THEN 'f'
+WHEN S.SEX='f' THEN 'm'
+END;
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (scans and updates n rows in Salary)
+space complexity:O(1)
+topic used/covered:SQL, UPDATE, CASE

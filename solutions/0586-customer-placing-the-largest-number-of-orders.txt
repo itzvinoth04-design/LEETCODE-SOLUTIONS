@@ -1,0 +1,16 @@
+======================================================
+Problem no:586
+problem name:Customer Placing the Largest Number of Orders
+
+code:
+# Write your MySQL query statement below
+SELECT DISTINCT (e.CUSTOMER_NUMBER)
+FROM ORDERS e
+GROUP BY CUSTOMER_NUMBER
+ORDER BY COUNT(e.CUSTOMER_NUMBER) DESC
+LIMIT 1;
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n) (grouping n rows and sorting groups by count)
+space complexity:O(n)
+topic used/covered:SQL, GROUP BY, ORDER BY, Aggregation, Sorting

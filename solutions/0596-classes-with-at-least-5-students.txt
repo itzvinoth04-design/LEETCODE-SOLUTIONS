@@ -1,0 +1,15 @@
+======================================================
+Problem no:596
+problem name:Classes With at Least 5 Students
+
+code:
+# Write your MySQL query statement below
+SELECT DISTINCT E.CLASS 
+FROM COURSES E
+GROUP BY CLASS
+HAVING COUNT(E.CLASS)>=5;
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (hash aggregation over n rows in Courses)
+space complexity:O(n)
+topic used/covered:SQL, GROUP BY, HAVING, Aggregation

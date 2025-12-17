@@ -1,0 +1,23 @@
+======================================================
+Problem no:3774
+problem name:Absolute Difference Between Maximum and Minimum K Elements
+
+code:
+class Solution:
+    def absDifference(self, nums: List[int], k: int) -> int:
+        t=[]
+        g=[]
+        nums.sort()
+        for i in range(0,k):
+            t.append(nums[i])
+        c=0
+        for i in range(len(nums)-1,-1,-1):
+            if(c<k):
+                g.append(nums[i])
+                c+=1
+        return abs(sum(t)-sum(g))
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n) (Timsort auxiliary space and O(k) lists)
+topic used/covered:Array, Sorting, Greedy

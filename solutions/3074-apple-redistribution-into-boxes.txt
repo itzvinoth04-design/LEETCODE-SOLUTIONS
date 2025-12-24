@@ -1,0 +1,25 @@
+======================================================
+Problem no:3074
+problem name:Apple Redistribution into Boxes
+
+code:
+class Solution:
+    def minimumBoxes(self, apple: List[int], capacity: List[int]) -> int:
+        a=sum(apple)
+        b=capacity.sort(reverse=True)
+        s=0
+        c=0
+        for i in capacity:
+            s+=i
+            c+=1
+            if(s>=a):
+                return c
+            else:
+                continue
+
+            
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + m log m) (n = len(apple), m = len(capacity))
+space complexity:O(m) (Timsort auxiliary space)
+topic used/covered:Array, Greedy, Sorting

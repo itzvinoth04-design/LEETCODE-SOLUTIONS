@@ -1,0 +1,18 @@
+======================================================
+Problem no:1351
+problem name:Count Negative Numbers in a Sorted Matrix
+
+code:
+class Solution:
+    def countNegatives(self, grid: List[List[int]]) -> int:
+        c=0
+        for i in grid:
+            for j in i:
+                if(j<0):
+                    c+=1
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(m * n) (m = rows, n = columns)
+space complexity:O(1)
+topic used/covered:Array, Matrix, Brute Force

@@ -1,0 +1,18 @@
+======================================================
+Problem no:2553
+problem name:Separate the Digits in an Array
+
+code:
+class Solution:
+    def separateDigits(self, nums: List[int]) -> List[int]:
+        a=list()
+        for i in nums:
+            ab=str(i)
+            for j in ab:
+                a.append(int(j)) 
+        return a
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * d) (n = len(nums), d = max digits per integer)
+space complexity:O(d) auxiliary (O(n * d) including output)
+topic used/covered:Array, Simulation, String

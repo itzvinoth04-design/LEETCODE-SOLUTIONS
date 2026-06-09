@@ -1,0 +1,27 @@
+======================================================
+Problem no:2784
+problem name:Check if Array is Good
+
+code:
+class Solution:
+    def isGood(self, nums: List[int]) -> bool:
+        if(max(nums)==1 and len(nums)==2):
+            return True
+        a=max(nums)
+        if(len(nums)==(a+1)):
+            h=list()
+            for i in range(1,a+1):
+                h.append(i)
+            h.append(a)
+            b=sorted(nums)
+            if(h==b):
+                return True
+
+            else:
+                return False
+        return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting

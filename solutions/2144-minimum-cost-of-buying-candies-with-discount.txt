@@ -1,0 +1,26 @@
+======================================================
+Problem no:2144
+problem name:Minimum Cost of Buying Candies With Discount
+
+code:
+class Solution:
+    def minimumCost(self, cost: List[int]) -> int:
+        if(len(cost)<=2):
+            return sum(cost)
+        else:
+            cost.sort(reverse=True)
+            sum1=0
+            j=0
+            for i in range(len(cost)):
+                if(j==2):
+                    j-=2
+                    continue
+                else:
+                    j+=1
+                    sum1+=cost[i]
+            return sum1
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n) (Timsort auxiliary space)
+topic used/covered:Array, Greedy, Sorting

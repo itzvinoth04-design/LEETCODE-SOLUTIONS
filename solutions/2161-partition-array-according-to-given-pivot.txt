@@ -1,0 +1,37 @@
+======================================================
+Problem no:2161
+problem name:Partition Array According to Given Pivot
+
+code:
+class Solution:
+    def pivotArray(self, nums: List[int], pivot: int) -> List[int]:
+        left=list()
+        right=list()
+        same=list()
+        final=list()
+        for i in nums:
+            if(i<pivot):
+                left.append(i)
+                final.append(i)
+            elif(i==pivot):
+                same.append(i)
+            else:
+                right.append(i)
+        a=len(same)
+        b=0
+        c=0
+        for i in range(len(nums)):
+            if(i<len(left)):
+                continue
+            elif(b<a):
+                final.append(same[b])
+                b+=1
+            else:
+                final.append(right[c])
+                c+=1
+        return final
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array, Simulation

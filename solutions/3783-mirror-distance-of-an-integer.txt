@@ -1,0 +1,15 @@
+======================================================
+Problem no:3783
+problem name:Mirror Distance of an Integer
+
+code:
+class Solution:
+    def mirrorDistance(self, n: int) -> int:
+        a=str(n)
+        b=a[::-1]
+        return abs(n-int(b))
+
+=-------------------------------------------------------------------------=
+time complexity:O(d) (d = digits in n, O(log n))
+space complexity:O(d)
+topic used/covered:Math, String

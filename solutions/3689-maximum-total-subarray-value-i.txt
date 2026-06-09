@@ -1,0 +1,19 @@
+======================================================
+Problem no:3689
+problem name:Maximum Total Subarray Value I
+
+code:
+class Solution:
+    def maxTotalValue(self, nums: List[int], k: int) -> int:
+        a=max(nums)
+        b=min(nums)
+        c=0
+        d=a-b
+        for i in range(k):
+            c+=d
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + k) (n = len(nums), k = loop iterations)
+space complexity:O(1)
+topic used/covered:Array, Greedy, Math

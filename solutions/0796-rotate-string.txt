@@ -1,0 +1,19 @@
+======================================================
+Problem no:796
+problem name:Rotate String
+
+code:
+class Solution:
+    def rotateString(self, s: str, goal: str) -> bool:
+        f=s
+        for i in range(len(s)):
+            d=f[1:]+f[0]
+            f=d
+            if(d==goal):
+                return True
+        return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = len(s), string slicing and comparison per rotation)
+space complexity:O(n)
+topic used/covered:String, Simulation

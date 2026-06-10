@@ -1,0 +1,13 @@
+======================================================
+Problem no:153
+problem name:Find Minimum in Rotated Sorted Array
+
+code:
+class Solution:
+    def findMin(self, nums: List[int]) -> int:
+        return min(nums)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Linear Scan

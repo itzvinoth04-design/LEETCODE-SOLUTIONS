@@ -1,0 +1,18 @@
+======================================================
+Problem no:2540
+problem name:Minimum Common Value
+
+code:
+class Solution:
+    def getCommon(self, nums1: List[int], nums2: List[int]) -> int:
+        nums1.sort()
+        b=set(nums2)
+        for i in nums1:
+            if(i in b):
+                return i
+        return -1
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n + m) (n = len(nums1), m = len(nums2))
+space complexity:O(n + m) (Timsort + hash set of nums2)
+topic used/covered:Array, Sorting, Hash Set

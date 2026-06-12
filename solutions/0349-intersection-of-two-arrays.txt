@@ -1,0 +1,19 @@
+======================================================
+Problem no:349
+problem name:Intersection of Two Arrays
+
+code:
+class Solution:
+    def intersection(self, nums1: List[int], nums2: List[int]) -> List[int]:
+        a=set(nums1)
+        B=set(nums2)
+        t=list()
+        for i in a:
+            if(i in B):
+                t.append(i)
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + m) (n = len(nums1), m = len(nums2))
+space complexity:O(n + m)
+topic used/covered:Array, Hash Set

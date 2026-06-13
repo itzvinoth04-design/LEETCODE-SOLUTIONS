@@ -1,0 +1,23 @@
+======================================================
+Problem no:3838
+problem name:Weighted Word Mapping
+
+code:
+class Solution:
+    def mapWordWeights(self, words: List[str], weights: List[int]) -> str:
+        s=""
+        for i in words:
+            sum=0
+            for j in i:
+                a=ord(j)%97
+                sum+=weights[a]
+            b=sum%26
+            c=122-b
+            d=chr(c)
+            s+=d
+        return s
+
+=-------------------------------------------------------------------------=
+time complexity:O(N) (N = total characters across words; O(N + W^2) without in-place string concat)
+space complexity:O(W) (output string of length W = len(words))
+topic used/covered:Array, String, Simulation

@@ -1,0 +1,20 @@
+======================================================
+Problem no:3300
+problem name:Minimum Element After Replacement With Digit Sum
+
+code:
+class Solution:
+    def minElement(self, nums: List[int]) -> int:
+        li=list()
+        for i in nums:
+            sum=0
+            a=str(i)
+            for j in a:
+                sum+=int(j)
+            li.append(sum)
+        return min(li)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * d) (n = len(nums), d = max digits per integer)
+space complexity:O(n)
+topic used/covered:Array, Math, Simulation

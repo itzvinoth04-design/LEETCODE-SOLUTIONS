@@ -1,0 +1,29 @@
+======================================================
+Problem no:2574
+problem name:Left and Right Sum Differences
+
+code:
+class Solution:
+    def leftRightDifference(self, nums: List[int]) -> List[int]:
+        l=list()
+        r=list()
+        li=list()
+        a=sum(nums)
+        b=a
+        for i in range(len(nums)):
+            a=a-nums[i]
+            r.append(a)
+            b=b-nums[(len(nums)-1)-i]
+            l.append(b)
+        l=l[::-1]
+        for j in range(len(nums)):
+            h=abs(r[j]-l[j])
+            li.append(h)
+        return li
+
+        
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array, Prefix Sum

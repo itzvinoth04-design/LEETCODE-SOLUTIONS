@@ -1,0 +1,17 @@
+======================================================
+Problem no:1344
+problem name:Angle Between Hands of a Clock
+
+code:
+class Solution:
+    def angleClock(self, hour: int, minutes: int) -> float:
+        a=0.0
+        a+=abs((30.0*(hour%12))- (5.5*(minutes%60)))
+        if(a>180.0):
+            return 360.0-a
+        return a
+
+=-------------------------------------------------------------------------=
+time complexity:O(1)
+space complexity:O(1)
+topic used/covered:Math

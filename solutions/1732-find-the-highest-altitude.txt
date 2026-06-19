@@ -1,0 +1,18 @@
+======================================================
+Problem no:1732
+problem name:Find the Highest Altitude
+
+code:
+class Solution:
+    def largestAltitude(self, gain: List[int]) -> int:
+        a=list()
+        a.append(0)
+        for i in range(len(gain)):
+            b=a[i]+gain[i]
+            a.append(b)
+        return max(a)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array, Prefix Sum

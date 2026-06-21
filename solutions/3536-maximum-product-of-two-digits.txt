@@ -1,0 +1,21 @@
+======================================================
+Problem no:3536
+problem name:Maximum Product of Two Digits
+
+code:
+class Solution:
+    def maxProduct(self, n: int) -> int:
+        t=[]
+        a=n
+        while(a>0):
+            h=a%10
+            t.append(h)
+            a=a//10
+        t.sort()
+        b=t[len(t)-1]*t[len(t)-2]
+        return b
+
+=-------------------------------------------------------------------------=
+time complexity:O(d log d) (d = digits in n, O(log n log log n))
+space complexity:O(d)
+topic used/covered:Math, Sorting

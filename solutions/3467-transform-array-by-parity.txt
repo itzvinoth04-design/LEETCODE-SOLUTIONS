@@ -1,0 +1,20 @@
+======================================================
+Problem no:3467
+problem name:Transform Array by Parity
+
+code:
+class Solution:
+    def transformArray(self, nums: List[int]) -> List[int]:
+        t=[]
+        for i in nums:
+            if(i%2==0):
+                t.append(0)
+            else:
+                t.append(1)
+        t.sort()
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n)
+topic used/covered:Array, Sorting

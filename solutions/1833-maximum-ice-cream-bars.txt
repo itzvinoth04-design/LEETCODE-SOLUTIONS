@@ -1,0 +1,19 @@
+======================================================
+Problem no:1833
+problem name:Maximum Ice Cream Bars
+
+code:
+class Solution:
+    def maxIceCream(self, costs: List[int], coins: int) -> int:
+        costs.sort()
+        c=0
+        for i in costs:
+            if(i<=coins):
+                coins=coins-i
+                c+=1
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n) (Timsort auxiliary space)
+topic used/covered:Array, Greedy, Sorting

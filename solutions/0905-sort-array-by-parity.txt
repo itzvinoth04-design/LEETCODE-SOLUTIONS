@@ -1,0 +1,22 @@
+======================================================
+Problem no:905
+problem name:Sort Array By Parity
+
+code:
+class Solution:
+    def sortArrayByParity(self, nums: List[int]) -> List[int]:
+        te=list()
+        e=list()
+        for i in nums:
+            if(i%2==0):
+                te.append(i)
+            else:
+                e.append(i)
+        for j in e:
+            te.append(j)
+        return te
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array, Simulation

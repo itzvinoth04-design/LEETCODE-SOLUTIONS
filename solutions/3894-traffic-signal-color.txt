@@ -1,0 +1,20 @@
+======================================================
+Problem no:3894
+problem name:Traffic Signal Color
+
+code:
+class Solution:
+    def trafficSignal(self, timer: int) -> str:
+        if  timer==0:
+            return "Green"
+        elif timer==30:
+            return "Orange"
+        elif timer>30 and timer<=90:
+            return "Red"
+        else:
+            return "Invalid"
+
+=-------------------------------------------------------------------------=
+time complexity:O(1)
+space complexity:O(1)
+topic used/covered:Conditional Logic, Simulation

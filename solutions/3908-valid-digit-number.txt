@@ -1,0 +1,16 @@
+======================================================
+Problem no:3908
+problem name:Valid Digit Number
+
+code:
+class Solution:
+    def validDigit(self, n: int, x: int) -> bool:
+        a=str(n)
+        if(str(x) in a and int(a[0])!=x):
+            return True
+        return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(d) (d = digits in n)
+space complexity:O(d)
+topic used/covered:Math, String

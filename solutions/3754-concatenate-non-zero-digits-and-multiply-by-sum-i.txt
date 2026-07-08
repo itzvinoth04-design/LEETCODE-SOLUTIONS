@@ -1,0 +1,23 @@
+======================================================
+Problem no:3754
+problem name:Concatenate Non-Zero Digits and Multiply by Sum I
+
+code:
+class Solution:
+    def sumAndMultiply(self, n: int) -> int:
+        c=""
+        s=0
+        a=str(n)
+        for i in a:
+            if(int(i)!=0):
+                c+=i
+                s+=int(i)
+        if(n!=0):
+            return int(c)*s
+        return 0
+        
+
+=-------------------------------------------------------------------------=
+time complexity:O(d) (d = digits in n)
+space complexity:O(d)
+topic used/covered:Math, String, Simulation

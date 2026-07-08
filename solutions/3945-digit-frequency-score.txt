@@ -1,0 +1,21 @@
+======================================================
+Problem no:3945
+problem name:Digit Frequency Score
+
+code:
+class Solution:
+    def digitFrequencyScore(self, n: int) -> int:
+        a=list()
+        for i in str(n):
+            a.append(int(i))
+        b=set(a)
+        ans=0
+        for i in b:
+            c=a.count(i)
+            ans+=(i*c)
+        return ans
+
+=-------------------------------------------------------------------------=
+time complexity:O(d) (d = digits in n; at most 10 unique digits counted)
+space complexity:O(d)
+topic used/covered:Math, Hash Set, Counting

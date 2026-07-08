@@ -1,0 +1,20 @@
+======================================================
+Problem no:3726
+problem name:Remove Zeros in Decimal Representation
+
+code:
+class Solution:
+    def removeZeros(self, n: int) -> int:
+        a=str(n)
+        b=""
+        for i in a:
+            if i=='0':
+                continue
+            else:
+                b+=i
+        return int(b)
+
+=-------------------------------------------------------------------------=
+time complexity:O(d) (d = digits in n)
+space complexity:O(d)
+topic used/covered:Math, String, Simulation

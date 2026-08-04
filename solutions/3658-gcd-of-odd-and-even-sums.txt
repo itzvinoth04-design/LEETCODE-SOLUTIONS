@@ -1,0 +1,22 @@
+======================================================
+Problem no:3658
+problem name:GCD of Odd and Even Sums
+
+code:
+class Solution:
+    def gcdOfOddEvenSums(self, n: int) -> int:
+        a=0
+        odd=0
+        even=0
+        for i in range(n):
+            a+=1
+            odd+=a
+            a+=1
+            even+=1
+        c=math.gcd(odd,even)
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Math, Number Theory, Simulation

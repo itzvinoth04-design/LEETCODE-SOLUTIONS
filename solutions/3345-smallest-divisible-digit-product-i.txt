@@ -1,0 +1,28 @@
+======================================================
+Problem no:3345
+problem name:Smallest Divisible Digit Product I
+
+code:
+class Solution:
+    def smallestNumber(self, n: int, t: int) -> int:
+        s=n
+        f=1
+        while(f==1):
+            c=1
+            a=s
+            while(a>0):
+                b=a%10
+                c*=b
+                a=a//10
+            if(c%t==0):
+                return s
+                f=f-1
+                break
+            else:
+                s+=1
+                
+
+=-------------------------------------------------------------------------=
+time complexity:O(log n) (at most 10 consecutive integers checked until a 0 digit)
+space complexity:O(1)
+topic used/covered:Math, Brute Force, Simulation

@@ -1,0 +1,23 @@
+======================================================
+Problem no:2996
+problem name:Smallest Missing Integer Greater Than Sequential Prefix Sum
+
+code:
+class Solution:
+    def missingInteger(self, nums: List[int]) -> int:
+        a=len(nums)
+        sums=0
+        sums+=nums[0]
+        for i in range(1,a):
+            if nums[i]==nums[i-1]+1:
+                sums+=nums[i]
+            else:
+                break
+        while sums in nums:
+            sums+=1
+        return sums
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (while loop performs O(n) list membership scan up to n + 1 times)
+space complexity:O(1)
+topic used/covered:Array, Linear Search, Simulation

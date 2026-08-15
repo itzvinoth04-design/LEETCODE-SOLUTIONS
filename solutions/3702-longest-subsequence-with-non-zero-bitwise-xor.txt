@@ -1,0 +1,25 @@
+======================================================
+Problem no:3702
+problem name:Longest Subsequence With Non-Zero Bitwise XOR
+
+code:
+class Solution:
+    def longestSubsequence(self, nums: List[int]) -> int:
+        o=0
+        a=len(nums)    
+        b=0
+        for i in nums:
+            b=b^i
+            if i!=0:
+                o=1
+        if b!=0:
+            return a
+        elif o:
+            return a-1
+        else:
+            return 0
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Bit Manipulation

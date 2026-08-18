@@ -1,0 +1,17 @@
+======================================================
+Problem no:610
+problem name:Triangle Judgement
+
+code:
+# Write your MySQL query statement below
+select x, y , z,
+case 
+when x+y > z and x+z >y and y+z > x Then "Yes"
+    else "No"
+    END as triangle
+from Triangle;
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (full table scan of n rows in Triangle)
+space complexity:O(1)
+topic used/covered:SQL, CASE, Math

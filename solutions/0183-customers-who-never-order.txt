@@ -1,0 +1,16 @@
+======================================================
+Problem no:183
+problem name:Customers Who Never Order
+
+code:
+# Write your MySQL query statement below
+select name as Customers
+from Customers
+where id not in (
+    select customerId from Orders
+);
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + m) (hash anti-join; O(n * m) without hash/index, n = Customers, m = Orders)
+space complexity:O(m)
+topic used/covered:SQL, Subquery, Filtering

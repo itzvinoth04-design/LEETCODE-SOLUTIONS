@@ -1,0 +1,24 @@
+======================================================
+Problem no:3622
+problem name:Check Divisibility by Digit Sum and Product
+
+code:
+class Solution:
+    def checkDivisibility(self, n: int) -> bool:
+        a=0
+        b=1
+        c=n
+        while c>0:
+            g=c%10
+            a+=g
+            b*=g
+            c=c//10
+        f=a+b
+        if(n%f==0):
+            return True
+        return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(log n) (base-10 digits of n)
+space complexity:O(1)
+topic used/covered:Math

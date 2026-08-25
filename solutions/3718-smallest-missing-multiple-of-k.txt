@@ -1,0 +1,16 @@
+======================================================
+Problem no:3718
+problem name:Smallest Missing Multiple of K
+
+code:
+class Solution:
+    def missingMultiple(self, nums: List[int], k: int) -> int:
+        a=set(nums)
+        for i in range(k,10000000,k):
+            if(i not in a):
+                return i
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (where n = len(nums), at most n + 1 multiples checked)
+space complexity:O(n)
+topic used/covered:Array, Hash Set

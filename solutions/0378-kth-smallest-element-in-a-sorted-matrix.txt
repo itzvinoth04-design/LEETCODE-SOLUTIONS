@@ -1,0 +1,19 @@
+======================================================
+Problem no:378
+problem name:Kth Smallest Element in a Sorted Matrix
+
+code:
+class Solution:
+    def kthSmallest(self, matrix: List[List[int]], k: int) -> int:
+        nums=[]
+        for i in matrix:
+            for j in i:
+                nums.append(j)
+        nums.sort()
+
+        return nums[k-1]
+
+=-------------------------------------------------------------------------=
+time complexity:O(m * n log(m * n)) (where m, n are matrix dimensions)
+space complexity:O(m * n)
+topic used/covered:Array, Matrix, Sorting

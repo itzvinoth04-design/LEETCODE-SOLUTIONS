@@ -1,0 +1,20 @@
+======================================================
+Problem no:442
+problem name:Find All Duplicates in an Array
+
+code:
+class Solution:
+    def findDuplicates(self, nums: List[int]) -> List[int]:
+        nums.sort()
+        a=[]
+        for i in range(len(nums)):
+            if(i==0): 
+                continue
+            elif(nums[i]==nums[i-1]):
+                a.append(nums[i])
+        return a
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n)
+space complexity:O(n) (Timsort auxiliary space)
+topic used/covered:Array, Sorting

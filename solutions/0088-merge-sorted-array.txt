@@ -1,0 +1,27 @@
+======================================================
+Problem no:88
+problem name:Merge Sorted Array
+
+code:
+class Solution:
+    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
+        """
+        Do not return anything, modify nums1 in-place instead.
+        """
+        for i in nums2:
+            nums1.append(i)
+        for i in nums1[:]:
+            if(i==0):
+                nums1.remove(i)
+        a=(m+n)-(len(nums1))
+        if(a==0):
+            nums1.sort()
+        else:
+            for i in range(a):
+                nums1.append(0)
+            nums1.sort()
+
+=-------------------------------------------------------------------------=
+time complexity:O((m + n)^2) (due to repeated list.remove inside loop)
+space complexity:O(m + n) (slice copy and Timsort)
+topic used/covered:Array, Sorting

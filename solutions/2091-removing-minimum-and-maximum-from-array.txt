@@ -1,0 +1,18 @@
+======================================================
+Problem no:2091
+problem name:Removing Minimum and Maximum From Array
+
+code:
+class Solution:
+    def minimumDeletions(self, nums: List[int]) -> int:
+        a=nums.index(max(nums))
+        b=nums.index(min(nums))
+        c=max(a,b)+1
+        d=len(nums)-min(a,b)
+        e=(min(a,b)+1)+(len(nums)-max(a,b))
+        return min(c,d,e)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Greedy

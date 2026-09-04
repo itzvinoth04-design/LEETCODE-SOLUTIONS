@@ -1,0 +1,23 @@
+======================================================
+Problem no:648
+problem name:Replace Words
+
+code:
+class Solution:
+    def replaceWords(self, dictionary: List[str], sentence: str) -> str:
+        r=""
+        c=list(sentence.split(" "))
+        for i in dictionary:
+            h=len(i)
+            for j in range(len(c)):
+                o=c[j]
+                m=o[:h]
+                if i in m:
+                    c[j]=i
+        r=" ".join(c)
+        return r
+
+=-------------------------------------------------------------------------=
+time complexity:O(d * L) (where d = len(dictionary), L = len(sentence))
+space complexity:O(L)
+topic used/covered:Array, String

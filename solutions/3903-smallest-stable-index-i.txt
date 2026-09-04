@@ -1,0 +1,22 @@
+======================================================
+Problem no:3903
+problem name:Smallest Stable Index I
+
+code:
+class Solution:
+    def firstStableIndex(self, nums: list[int], k: int) -> int:
+        n=[]
+        for i in range(len(nums)):
+            a=nums[:i+1]
+            b=nums[i:len(nums)]
+            v=max(a)-min(b)
+            if(v<=k):
+                n.append(i)
+        if(len(n)>=1):
+            return min(n)
+        return -1
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(n)
+topic used/covered:Array

@@ -1,0 +1,42 @@
+======================================================
+Problem no:500
+problem name:Keyboard Row
+
+code:
+class Solution:
+    def findWords(self, words: List[str]) -> List[str]:
+        a="qwertyuiop"
+        b="asdfghjkl"
+        c="zxcvbnm"
+        l=[]
+        for i in words:
+            if(i[0].lower() in a):
+                g=len(i)
+                p=0
+                for j in range(len(i)):
+                    if(i[j].lower() in a):
+                        p+=1
+                if(p==g):
+                    l.append(str(i))
+            elif(i[0].lower() in b):
+                g=len(i)
+                p=0
+                for j in range(len(i)):
+                    if(i[j].lower() in b):
+                        p+=1
+                if(p==g):
+                    l.append(str(i))
+            elif(i[0].lower() in c):
+                g=len(i)
+                p=0
+                for j in range(len(i)):
+                    if(i[j].lower() in c):
+                        p+=1
+                if(p==g):
+                    l.append(str(i))
+        return l
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * m) (where n = len(words), m = average word length)
+space complexity:O(1) (excluding output list)
+topic used/covered:Array, String

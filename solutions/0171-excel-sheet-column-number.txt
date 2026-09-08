@@ -1,0 +1,17 @@
+======================================================
+Problem no:171
+problem name:Excel Sheet Column Number
+
+code:
+class Solution:
+    def titleToNumber(self, columnTitle: str) -> int:
+        ans = 0
+        for ch in columnTitle:
+            ans = ans * 26 + (ord(ch) - ord('A') + 1)
+
+        return ans
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (where n = len(columnTitle))
+space complexity:O(1)
+topic used/covered:Math, String

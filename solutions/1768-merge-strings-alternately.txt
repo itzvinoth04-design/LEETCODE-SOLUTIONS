@@ -1,0 +1,26 @@
+======================================================
+Problem no:1768
+problem name:Merge Strings Alternately
+
+code:
+class Solution:
+    def mergeAlternately(self, word1: str, word2: str) -> str:
+        a=0
+        b=0
+        c=""
+        while(a<len(word1) and b<len(word2)):
+            c+=word1[a]
+            c+=word2[b]
+            a+=1
+            b+=1
+        if((a)==len(word1)):
+            c+=word2[b::]
+            print(word2[b:])
+        elif((b)==len(word2)):
+            c+=word1[a:]
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(m + n) (or O((m + n)^2) without CPython string-concatenation optimization, where m = len(word1), n = len(word2))
+space complexity:O(m + n)
+topic used/covered:Two Pointers, String

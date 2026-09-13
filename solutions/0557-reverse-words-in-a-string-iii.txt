@@ -1,0 +1,22 @@
+======================================================
+Problem no:557
+problem name:Reverse Words in a String III
+
+code:
+class Solution:
+    def reverseWords(self, s: str) -> str:
+        a=s.split()
+        b=""
+        for i in range(len(a)):
+            if(i!=len(a)-1):
+                c=a[i]
+                b+=c[::-1]+" "
+            else:
+                c=a[i]
+                b+=c[::-1]
+        return b
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (worst-case repeated string concatenation across words; O(n) with CPython optimization)
+space complexity:O(n)
+topic used/covered:String

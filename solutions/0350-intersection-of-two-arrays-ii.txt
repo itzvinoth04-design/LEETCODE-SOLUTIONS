@@ -1,0 +1,19 @@
+======================================================
+Problem no:350
+problem name:Intersection of Two Arrays II
+
+code:
+class Solution:
+    def intersect(self, nums1: List[int], nums2: List[int]) -> List[int]:
+        counts = Counter(nums1)
+        result = []
+        for num in nums2:
+            if counts[num] > 0:
+                result.append(num)
+                counts[num] -= 1
+        return result
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + m) (where n = len(nums1), m = len(nums2))
+space complexity:O(n) (excluding output list)
+topic used/covered:Array, Hash Map, Counting

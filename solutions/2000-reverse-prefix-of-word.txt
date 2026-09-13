@@ -1,0 +1,24 @@
+======================================================
+Problem no:2000
+problem name:Reverse Prefix of Word
+
+code:
+class Solution:
+    def reversePrefix(self, word: str, ch: str) -> str:
+        c=""
+        h=0
+        d=0
+        for i in range(len(word)):
+            c+=word[i]
+            h=i
+            if(word[i]==ch):
+                d+=1
+                break
+        if(d):
+            return c[::-1]+word[h+1:]
+        return word
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (or O(n^2) without CPython string-concatenation optimization)
+space complexity:O(n)
+topic used/covered:String

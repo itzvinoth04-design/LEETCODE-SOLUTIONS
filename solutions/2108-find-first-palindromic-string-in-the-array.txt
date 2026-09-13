@@ -1,0 +1,16 @@
+======================================================
+Problem no:2108
+problem name:Find First Palindromic String in the Array
+
+code:
+class Solution:
+    def firstPalindrome(self, words: List[str]) -> str:
+        for i in words:
+            if(i[:]==i[::-1]):
+                return i
+        return ""
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * m) (where n = len(words), m = average word length)
+space complexity:O(m)
+topic used/covered:Array, String

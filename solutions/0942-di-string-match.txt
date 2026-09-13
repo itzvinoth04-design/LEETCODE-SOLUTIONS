@@ -1,0 +1,24 @@
+======================================================
+Problem no:942
+problem name:DI String Match
+
+code:
+class Solution:
+    def diStringMatch(self, s: str) -> List[int]:
+        a=0
+        b=len(s)
+        l=[]
+        for i in s:
+            if i=="I":
+                l.append(a)
+                a+=1
+            else:
+                l.append(b)
+                b-=1
+        l.append(a)
+        return l
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1) (excluding output list)
+topic used/covered:Array, Two Pointers, String, Greedy

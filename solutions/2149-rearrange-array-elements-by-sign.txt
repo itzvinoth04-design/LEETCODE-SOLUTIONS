@@ -1,0 +1,24 @@
+======================================================
+Problem no:2149
+problem name:Rearrange Array Elements by Sign
+
+code:
+class Solution:
+    def rearrangeArray(self, nums: List[int]) -> List[int]:
+        p=[]
+        n=[]
+        h=[]
+        for i in nums:
+            if i>0:
+                p.append(i)
+            else:
+                n.append(i)
+        for i in range(len(p)):
+            h.append(p[i])
+            h.append(n[i])
+        return h
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array

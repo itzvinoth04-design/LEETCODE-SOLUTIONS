@@ -1,0 +1,23 @@
+======================================================
+Problem no:455
+problem name:Assign Cookies
+
+code:
+class Solution:
+    def findContentChildren(self, g: List[int], s: List[int]) -> int:
+        g.sort()
+        s.sort()
+        a=0
+        b=0
+        c=0
+        while a<len(g) and b<len(s):
+            if g[a]<=s[b]:
+                a+=1
+                c+=1
+            b+=1
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n + m log m) (where n = len(g), m = len(s))
+space complexity:O(n + m) (Timsort auxiliary space)
+topic used/covered:Array, Two Pointers, Greedy, Sorting

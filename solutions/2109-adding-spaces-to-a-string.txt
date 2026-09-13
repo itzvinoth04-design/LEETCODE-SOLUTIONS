@@ -1,0 +1,22 @@
+======================================================
+Problem no:2109
+problem name:Adding Spaces to a String
+
+code:
+class Solution:
+    def addSpaces(self, s: str, spaces: List[int]) -> str:
+        j=0
+        c=""
+        for i in range(len(s)):
+            if(j<len(spaces) and i==spaces[j] ):
+                c+=" "
+                c+=s[i]
+                j+=1
+            else:
+                c+=s[i]
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (or O(n^2) without CPython string-concatenation optimization, where n = len(s))
+space complexity:O(n + m) (where n = len(s), m = len(spaces))
+topic used/covered:Array, Two Pointers, String

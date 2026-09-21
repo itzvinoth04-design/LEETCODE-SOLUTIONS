@@ -1,0 +1,27 @@
+======================================================
+Problem no:49
+problem name:Group Anagrams
+
+code:
+class Solution:
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        l=[]
+        for i in strs:
+            a=list(i)
+            a.sort()
+            b="".join(map(str,a))
+            l.append(b)
+        s=set(l)
+        x=[]
+        for i in s:
+            d=[]
+            for j in range(len(strs)):
+                if(i==l[j]):
+                    d.append(strs[j])
+            x.append(d)
+        return x
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * k log k + n^2 * k) (where n = len(strs), k = max string length)
+space complexity:O(n * k)
+topic used/covered:Array, String, Sorting, Hash Set

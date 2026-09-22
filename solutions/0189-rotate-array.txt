@@ -1,0 +1,18 @@
+======================================================
+Problem no:189
+problem name:Rotate Array
+
+code:
+class Solution:
+    def rotate(self, nums: List[int], k: int) -> None:
+        a=k%len(nums)
+
+        if(k==0 or a==0):
+            nums=nums
+        else:
+            nums[:]=nums[-a:]+nums[0:len(nums)-a]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array

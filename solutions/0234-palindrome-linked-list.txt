@@ -1,0 +1,25 @@
+======================================================
+Problem no:234
+problem name:Palindrome Linked List
+
+code:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def isPalindrome(self, head: ListNode | None) -> bool:
+        l=[]
+        a=head
+        while(a !=None):
+            l.append(a.val)
+            a=a.next
+        if(l[::]==l[::-1]):
+            return True
+        return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Linked List, Array

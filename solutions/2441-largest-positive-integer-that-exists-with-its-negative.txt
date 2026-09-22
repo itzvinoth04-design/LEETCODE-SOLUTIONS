@@ -1,0 +1,19 @@
+======================================================
+Problem no:2441
+problem name:Largest Positive Integer That Exists With Its Negative
+
+code:
+from collections import Counter
+class Solution:
+    def findMaxK(self, nums: list[int]) -> int:
+        a=-1
+        for i in nums:
+            if -(i) in nums:
+                b=max(a,abs(i))
+                a=b
+        return a
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(1)
+topic used/covered:Array

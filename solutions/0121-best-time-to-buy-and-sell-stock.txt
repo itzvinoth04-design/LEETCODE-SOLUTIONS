@@ -1,0 +1,28 @@
+======================================================
+Problem no:121
+problem name:Best Time to Buy and Sell Stock
+
+code:
+class Solution {
+    public int maxProfit(int[] prices) {
+        int p=0;
+        int buy=prices[0];
+        for(int i=1;i<prices.length;i++){
+            int sell=prices[i];
+            if(buy>sell){
+                buy=sell;
+            }
+            else{
+                if((sell-buy)>p){
+                    p=sell-buy;
+                }
+            }
+        }
+        return p;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Greedy

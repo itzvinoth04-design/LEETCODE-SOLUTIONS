@@ -1,0 +1,33 @@
+======================================================
+Problem no:14
+problem name:Longest Common Prefix
+
+code:
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        String result="";
+        Arrays.sort(strs);
+        String a=strs[0];
+        String b=strs[(strs.length) - 1];
+        int c=0;
+        if(a.length() > b.length()){
+            c=b.length();
+        }
+        else{
+            c=a.length();
+        }
+        for(int i=0;i<c;i++){
+            if(a.charAt(i)!=b.charAt(i)){
+                break;
+            }else{
+                result+=a.charAt(i);
+            }
+        }
+        return result;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * m log n + m^2) (where n = strs.length, m = max string length)
+space complexity:O(n + m) (Timsort for String[] and result)
+topic used/covered:Array, String, Sorting

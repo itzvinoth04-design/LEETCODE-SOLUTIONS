@@ -1,0 +1,33 @@
+======================================================
+Problem no:205
+problem name:Isomorphic Strings
+
+code:
+class Solution {
+    public boolean isIsomorphic(String s, String t) {
+        HashMap<Character,Character> hash=new HashMap<>();
+        boolean result=true;
+        for(int i=0;i<s.length();i++){
+            if(!hash.containsKey(s.charAt(i))){
+                if(hash.containsValue(t.charAt(i))){
+                    result=false;
+                    break;
+                }
+                hash.put(s.charAt(i),t.charAt(i));
+            }
+            else if(hash.containsKey(s.charAt(i)) && hash.get(s.charAt(i))==t.charAt(i)){
+                result=true;
+            }
+            else{
+                result=false;
+                break;
+            }
+        }
+        return result;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * k) (or O(n) for bounded alphabet; n = s.length(), k = unique chars due to containsValue)
+space complexity:O(k) (O(1) for bounded alphabet, up to O(n))
+topic used/covered:String, Hash Map

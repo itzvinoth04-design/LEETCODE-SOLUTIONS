@@ -1,0 +1,42 @@
+======================================================
+Problem no:1807
+problem name:Evaluate the Bracket Pairs of a String
+
+code:
+class Solution {
+    public String evaluate(String s, List<List<String>> knowledge) {
+        HashMap<String,String> a=new HashMap<>();
+        for(int i=0;i<knowledge.size();i++){
+            a.put(knowledge.get(i).get(0),knowledge.get(i).get(1));
+        }
+        String result="";
+        String dummy="";
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='(' && i==0){
+                continue;
+            }
+            else if(s.charAt(i)=='('){
+                result+=dummy;
+                dummy="";
+            }
+            else if(s.charAt(i)==')'){
+                if(a.containsKey(dummy)){
+                    result+=a.get(dummy);
+                }
+                else{
+                    result+="?";
+                }
+                dummy="";
+            }else{
+                dummy+=s.charAt(i);
+            }
+        }
+        result+=dummy;
+        return result;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(K + n^2 + n * R) (due to String += concatenation; K = total knowledge chars, n = s.length(), R = output length)
+space complexity:O(K + n + R)
+topic used/covered:String, Hash Map

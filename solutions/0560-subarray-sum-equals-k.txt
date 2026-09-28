@@ -1,0 +1,24 @@
+======================================================
+Problem no:560
+problem name:Subarray Sum Equals K
+
+code:
+class Solution {
+    public int subarraySum(int[] nums, int k) {
+        int c=0;
+        for(int i=0;i<nums.length;i++){
+            int s=0;
+            for(int j=i;j<nums.length;j++){
+                s+=nums[j];
+                if(s==k)
+                    c+=1;
+            }
+        }
+        return c;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(1)
+topic used/covered:Array

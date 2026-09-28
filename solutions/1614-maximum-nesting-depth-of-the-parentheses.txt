@@ -1,0 +1,21 @@
+======================================================
+Problem no:1614
+problem name:Maximum Nesting Depth of the Parentheses
+
+code:
+class Solution:
+    def maxDepth(self, s: str) -> int:
+        a=0
+        b=0
+        for i in s:
+            if(i=="("):
+                a+=1
+            elif(i==")"):
+                b=max(b,a)
+                a-=1
+        return b
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:String

@@ -1,0 +1,27 @@
+======================================================
+Problem no:303
+problem name:Range Sum Query - Immutable
+
+code:
+
+class NumArray {
+
+    int [] arr;
+    public NumArray(int[] nums) {
+        arr = nums;
+
+    }
+    
+    public int sumRange(int left, int right) {
+        int coun=0;
+        for(int i=left;i<=right;i++){
+            coun+=arr[i];
+        }
+        return coun;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(1) init, O(n) per sumRange query
+space complexity:O(1)
+topic used/covered:Array, Design

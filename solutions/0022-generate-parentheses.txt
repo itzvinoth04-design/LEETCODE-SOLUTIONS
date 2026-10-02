@@ -1,0 +1,23 @@
+======================================================
+Problem no:22
+problem name:Generate Parentheses
+
+code:
+class Solution:
+    def generateParenthesis(self, n: int) -> list[str]:
+        res=[]
+        def backtrack(string,open,close):
+            if(len(string)==2*n):
+                res.append(string)
+                return
+            if(open < n):
+                backtrack(string+"(",open+1,close)
+            if(close<open):
+                backtrack(string+")",open,close+1)
+        backtrack("",0,0)
+        return res
+
+=-------------------------------------------------------------------------=
+time complexity:O(4^n / sqrt(n))
+space complexity:O(n) recursion stack (O(n^2) with string copies)
+topic used/covered:Backtracking, String, Recursion

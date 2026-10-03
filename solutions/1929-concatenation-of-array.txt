@@ -1,0 +1,13 @@
+======================================================
+Problem no:1929
+problem name:Concatenation of Array
+
+code:
+class Solution:
+    def getConcatenation(self, nums: list[int]) -> list[int]:
+        return nums+nums
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = len(nums))
+space complexity:O(1) auxiliary (O(n) output)
+topic used/covered:Array

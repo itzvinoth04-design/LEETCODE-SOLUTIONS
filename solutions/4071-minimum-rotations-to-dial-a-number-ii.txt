@@ -1,0 +1,26 @@
+======================================================
+Problem no:4071
+problem name:Minimum Rotations to Dial a Number II
+
+code:
+
+class Solution:
+    def minRotations(self, n: int, s: str) -> int:
+        a=list(map(int,s))
+        def d(x,y):
+            return min(abs(x-y),10-abs(x-y))
+        so=[0]*n
+        for i in range(n-2,-1,-1):
+            so[i]=so[i+1]+d(a[i],a[i+1])
+        ans=so[0]+d(0,a[-1])
+        p=d(0,a[0])
+        for k in range(1,n):
+            cost=p+d(a[k-1],a[-1])+so[k]
+            ans=min(ans,cost)
+            p+=d(a[k-1],a[k])
+        return ans
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:String, Prefix Sum, Greedy

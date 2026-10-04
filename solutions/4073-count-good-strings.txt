@@ -1,0 +1,24 @@
+======================================================
+Problem no:4073
+problem name:Count Good Strings
+
+code:
+class Solution:
+    def countGoodStrings(self, n: int) -> int:
+        MOD=10**9+7
+        def fib(n):
+            a,b=0,1
+            for i in bin(n)[2:]:
+                c=a*((2*b-a)%MOD)%MOD
+                d=(a*a+b*b)%MOD
+                if i=='0':
+                    a,b=c,d
+                else:
+                    a,b=d,(c+d)%MOD
+            return a
+        return (2*fib(n)) % MOD
+
+=-------------------------------------------------------------------------=
+time complexity:O(log n)
+space complexity:O(log n) (binary string representation)
+topic used/covered:Math, Dynamic Programming, Bit Manipulation

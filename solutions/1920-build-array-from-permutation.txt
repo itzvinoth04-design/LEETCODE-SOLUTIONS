@@ -1,0 +1,19 @@
+======================================================
+Problem no:1920
+problem name:Build Array from Permutation
+
+code:
+class Solution {
+    public int[] buildArray(int[] nums) {
+        int[] arr=new int[nums.length];
+        for(int i=0;i<nums.length;i++){
+            arr[i]=nums[nums[i]];
+        }
+        return arr;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = nums.length)
+space complexity:O(1) auxiliary (O(n) output)
+topic used/covered:Array, Simulation

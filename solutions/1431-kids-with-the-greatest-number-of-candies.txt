@@ -1,0 +1,28 @@
+======================================================
+Problem no:1431
+problem name:Kids With the Greatest Number of Candies
+
+code:
+class Solution {
+    public List<Boolean> kidsWithCandies(int[] candies, int extraCandies) {
+        List<Boolean> list=new ArrayList<>();
+        int maxvalue=0;
+        for(int i : candies){
+            maxvalue=Math.max(maxvalue,i);
+        }
+        for(int i:candies){
+            if((i+extraCandies)>=maxvalue){
+                list.add(true);
+            }
+            else{
+                list.add(false);
+            }
+        }
+        return list;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = candies.length)
+space complexity:O(1) auxiliary (O(n) output)
+topic used/covered:Array

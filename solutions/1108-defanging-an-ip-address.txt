@@ -1,0 +1,23 @@
+======================================================
+Problem no:1108
+problem name:Defanging an IP Address
+
+code:
+class Solution {
+    public String defangIPaddr(String address) {
+        String a="";
+        for(char ch : address.toCharArray()){
+            if(ch=='.'){
+                a+="[.]";
+            }else{
+                a+=ch;
+            }
+        }
+        return a;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = address.length(), due to String concatenation in loop)
+space complexity:O(n)
+topic used/covered:String

@@ -1,0 +1,27 @@
+======================================================
+Problem no:4072
+problem name:Maximum Alternating Subarray Sum With One Deletion
+
+code:
+class Solution:
+    def maxAlternatingSum(self, nums: list[int]) -> int:
+        NEG=-10**18
+        p=m=dp=dm=skipp=skipm=NEG
+        ans=NEG
+        for x in  nums:
+            op,om=p,m
+            odp,odm=dp,dm
+            osp,osm=skipp,skipm
+            p=max(x,om+x)
+            m=op-x
+            dp=max(odm+x,osm+x)
+            dm=max(odp-x,osp-x)
+            skipp=op
+            skipm=om
+            ans=max(ans,p,m,dp,dm,skipp,skipm)
+        return ans
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = len(nums))
+space complexity:O(1)
+topic used/covered:Array, Dynamic Programming

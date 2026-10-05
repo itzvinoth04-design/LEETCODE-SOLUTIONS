@@ -1,0 +1,21 @@
+======================================================
+Problem no:856
+problem name:Score of Parentheses
+
+code:
+class Solution:
+    def scoreOfParentheses(self, s: str) -> int:
+        stack=[0]
+        for i in s:
+            if i=='(':
+                stack.append(0)
+            else:
+                a=stack.pop()
+                val=max(2*a,1)
+                stack[-1]+=val
+        return stack[0]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = len(s))
+space complexity:O(n)
+topic used/covered:Stack, String

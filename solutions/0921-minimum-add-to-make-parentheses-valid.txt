@@ -1,0 +1,34 @@
+======================================================
+Problem no:921
+problem name:Minimum Add to Make Parentheses Valid
+
+code:
+class Solution {
+    public int minAddToMakeValid(String s) {
+        int c=0;
+        Stack<Character> stack=new Stack<>();
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='('){
+                stack.push(s.charAt(i));
+            }
+            else{
+                if(stack.isEmpty()){
+                    c+=1;
+                }
+                else{
+                    stack.pop();
+                }
+            }
+        }
+        while(!stack.isEmpty()){
+            c+=1;
+            stack.pop();
+        }
+        return c;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = s.length())
+space complexity:O(n)
+topic used/covered:Stack, String, Greedy

@@ -1,0 +1,46 @@
+======================================================
+Problem no:301
+problem name:Remove Invalid Parentheses
+
+code:
+class Solution:
+    def removeInvalidParentheses(self, s):
+        def valid(s):
+            count = 0
+
+            for ch in s:
+                if ch == '(':
+                    count += 1
+                elif ch == ')':
+                    count -= 1
+
+                if count < 0:
+                    return False
+
+            return count == 0
+
+        queue = {s}
+
+        while queue:
+            ans = []
+
+            for x in queue:
+                if valid(x):
+                    ans.append(x)
+
+            if ans:
+                return ans
+
+            next_level = set()
+
+            for x in queue:
+                for i in range(len(x)):
+                    if x[i] in "()":
+                        next_level.add(x[:i] + x[i + 1:])
+
+            queue = next_level
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2 * 2^n) (n = len(s))
+space complexity:O(n * 2^n)
+topic used/covered:Breadth-First Search, String

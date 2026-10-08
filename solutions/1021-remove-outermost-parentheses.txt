@@ -1,0 +1,31 @@
+======================================================
+Problem no:1021
+problem name:Remove Outermost Parentheses
+
+code:
+class Solution {
+    public String removeOuterParentheses(String s) {
+        String r="";
+        Stack<Character> stack=new Stack<>();
+        for(char ch : s.toCharArray()){
+            if(ch=='('){
+                if(!stack.isEmpty()){
+                    r+=ch;
+                }
+                stack.push(ch);
+            }
+            else{
+                stack.pop();
+                if(!stack.isEmpty()){
+                    r+=ch;
+                }
+            }
+        }
+    return r;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = s.length(), due to String concatenation in loop)
+space complexity:O(n)
+topic used/covered:Stack, String

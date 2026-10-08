@@ -1,0 +1,22 @@
+======================================================
+Problem no:1111
+problem name:Maximum Nesting Depth of Two Valid Parentheses Strings
+
+code:
+class Solution:
+    def maxDepthAfterSplit(self, seq: str) -> list[int]:
+        d=0
+        l=[]
+        for i in seq:
+            if i=='(':
+                l.append(d%2)
+                d+=1
+            else:
+                d-=1
+                l.append(d%2)
+        return l
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = len(seq))
+space complexity:O(1) auxiliary (O(n) output)
+topic used/covered:String, Greedy

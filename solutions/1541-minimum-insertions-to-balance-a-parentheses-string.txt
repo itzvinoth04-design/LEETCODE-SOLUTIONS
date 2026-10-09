@@ -1,0 +1,37 @@
+======================================================
+Problem no:1541
+problem name:Minimum Insertions to Balance a Parentheses String
+
+code:
+class Solution:
+    def minInsertions(self, s: str) -> int:
+        i=0
+        st=[]
+        c=0
+        while(i<len(s)):
+            if s[i]=='(':
+                
+                st.append(s[i])
+                i+=1
+            else:
+                if i+1 < len(s) and s[i+1]==')':
+                    if st!=[]:
+                        st.pop()
+                    else:
+                        c+=1
+                    i+=2
+                else:
+                    if st!=[]:
+                        st.pop()
+                        c+=1
+                    else:
+                        c+=2
+                    i+=1
+
+                
+        return c+(len(st)*2)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = len(s))
+space complexity:O(n)
+topic used/covered:Stack, String, Greedy

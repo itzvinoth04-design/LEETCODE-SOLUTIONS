@@ -1,0 +1,26 @@
+======================================================
+Problem no:2897
+problem name:Apply Operations on Array to Maximize Sum of Squares
+
+code:
+class Solution:
+    def maxSum(self, nums: List[int], k: int) -> int:
+        bit=[0]*32
+        for i in nums:
+            for j in range(32):
+                if (i>>j)&1:
+                    bit[j]+=1
+        ans=0
+        for i in range(k):
+            val=0
+            for j in range(32):
+                if(bit[j]>0):
+                    val=val | 1<<j
+                    bit[j]-=1
+            ans+=val*val
+        return ans%(10**9 +7 )
+
+=-------------------------------------------------------------------------=
+time complexity:O(n + k) (n = len(nums), 32 bits per integer)
+space complexity:O(1)
+topic used/covered:Array, Bit Manipulation, Greedy

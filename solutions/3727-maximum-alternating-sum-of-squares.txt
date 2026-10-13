@@ -1,0 +1,17 @@
+======================================================
+Problem no:3727
+problem name:Maximum Alternating Sum of Squares
+
+code:
+class Solution:
+    def maxAlternatingSum(self, nums: List[int]) -> int:
+        for i in range(len(nums)):
+            nums[i]=pow(nums[i],2)
+        nums.sort()
+        l=len(nums)//2
+        return sum(nums[l:])-sum(nums[:l])
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n) (n = len(nums))
+space complexity:O(n)
+topic used/covered:Array, Sorting, Greedy

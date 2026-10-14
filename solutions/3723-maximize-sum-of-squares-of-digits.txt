@@ -1,0 +1,25 @@
+======================================================
+Problem no:3723
+problem name:Maximize Sum of Squares of Digits
+
+code:
+class Solution:
+    def maxSumOfSquares(self, num: int, sum: int) -> str:
+        if sum > 9*num:
+            return ""
+        ans=[]
+        for i in range(num):
+            d=min(9,sum)
+            ans.append(str(d))
+            sum-=d
+        r=""
+        if sum==0:
+            for i in ans:
+                r+=i
+            return r
+        return ""
+
+=-------------------------------------------------------------------------=
+time complexity:O(num)
+space complexity:O(num)
+topic used/covered:Greedy, Math, String

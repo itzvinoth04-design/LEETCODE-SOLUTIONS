@@ -1,0 +1,20 @@
+======================================================
+Problem no:2913
+problem name:Subarrays Distinct Element Sum of Squares I
+
+code:
+class Solution:
+    def sumCounts(self, nums: List[int]) -> int:
+        sum=0
+        for i in range(len(nums)):
+            a=set()
+            for j in range(i,len(nums)):
+                a.add(nums[j])
+                d=len(a)
+                sum+=d*d
+        return sum
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2) (n = len(nums))
+space complexity:O(n)
+topic used/covered:Array, Hash Set, Enumeration

@@ -1,0 +1,66 @@
+======================================================
+Problem no:2916
+problem name:Subarrays Distinct Element Sum of Squares II
+
+code:
+class Solution:
+    def sumCounts(self, nums: list[int]) -> int:
+        n = len(nums)
+        MOD = 10**9 + 7
+        
+        # Fenwick trees tracking: bit1 for linear counts, bit2 for tracking ranges
+        # Both require exactly O(n) space
+        bit1 = [0] * (n + 2)
+        bit2 = [0] * (n + 2)
+        
+        def add(bit, idx, val):
+            idx += 1
+            while idx <= n + 1:
+                bit[idx] = (bit[idx] + val) % MOD
+                idx += idx & (-idx)
+                
+        def range_add(l, r, val):
+            add(bit1, l, val)
+            add(bit1, r + 1, -val)
+            add(bit2, l, val * (l - 1))
+            add(bit2, r + 1, -val * r)
+            
+        def query(bit, idx):
+            idx += 1
+            s = 0
+            while idx > 0:
+                s = (s + bit[idx]) % MOD
+                idx -= idx & (-idx)
+            return s
+            
+        def range_query(l, r):
+            def prefix_sum(idx):
+                return (query(bit1, idx) * idx - query(bit2, idx)) % MOD
+            return (prefix_sum(r) - prefix_sum(l - 1)) % MOD
+
+        total_ans = 0
+        current_sum_sq = 0
+        last_pos = {}
+        
+        for i, num in enumerate(nums):
+            prev_idx = last_pos.get(num, -1)
+            L, R = prev_idx + 1, i
+            
+            # Key Math: (x + 1)^2 - x^2 = 2x + 1
+            # Change in sum of squares = 2 * (sum of elements in range) + (length of range)
+            sum_x = range_query(L, R)
+            len_range = R - L + 1
+            
+            current_sum_sq = (current_sum_sq + 2 * sum_x + len_range) % MOD
+            total_ans = (total_ans + current_sum_sq) % MOD
+            
+            # Update the Fenwick Tree range tracking by adding 1
+            range_add(L, R, 1)
+            last_pos[num] = i
+            
+        return (total_ans + MOD) % MOD
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n) (n = len(nums))
+space complexity:O(n)
+topic used/covered:Array, Binary Indexed Tree, Hash Map, Math

@@ -1,0 +1,43 @@
+======================================================
+Problem no:3551
+problem name:Minimum Swaps to Sort by Digit Sum
+
+code:
+class Solution:
+    def minSwaps(self, nums: list[int]) -> int:
+        arr = []
+
+        for x in nums:
+            s = 0
+            for d in str(x):
+                s += int(d)
+            arr.append([s, x])
+
+        arr.sort()
+
+        target = []
+        for x in arr:
+            target.append(x[1])
+
+        pos = {}
+        for i in range(len(nums)):
+            pos[nums[i]] = i
+
+        swaps = 0
+
+        for i in range(len(nums)):
+            if nums[i] != target[i]:
+                j = pos[target[i]]
+
+                pos[nums[i]] = j
+                pos[target[i]] = i
+
+                nums[i], nums[j] = nums[j], nums[i]
+                swaps += 1
+
+        return swaps
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n + n * d) (n = len(nums), d = max digits)
+space complexity:O(n)
+topic used/covered:Array, Sorting, Hash Map, Greedy

@@ -1,0 +1,39 @@
+======================================================
+Problem no:4084
+problem name:Last Visited Cell in a Directional Grid
+
+code:
+class Solution:
+    def lastVisitedCell(self, grid: list[list[str]]) -> list[int]:
+        limatecega = grid
+        m = len(limatecega)
+        n = len(limatecega[0])
+        
+        visited = set()
+        r, c = 0, 0
+        visited.add((r, c))
+        
+        directions = {
+            'R': (0, 1),
+            'L': (0, -1),
+            'D': (1, 0),
+            'U': (-1, 0)
+        }
+        
+        while True:
+            move = limatecega[r][c]
+            dr, dc = directions[move]
+            next_r, next_c = r + dr, c + dc
+            
+            if 0 <= next_r < m and 0 <= next_c < n and (next_r, next_c) not in visited:
+                r, c = next_r, next_c
+                visited.add((r, c))
+            else:
+                break
+                
+        return [r, c]
+
+=-------------------------------------------------------------------------=
+time complexity:O(m * n) (m = rows, n = cols)
+space complexity:O(m * n)
+topic used/covered:Matrix, Simulation, Hash Set

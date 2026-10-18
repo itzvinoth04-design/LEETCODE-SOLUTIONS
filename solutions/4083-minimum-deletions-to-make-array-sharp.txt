@@ -1,0 +1,25 @@
+======================================================
+Problem no:4083
+problem name:Minimum Deletions to Make Array Sharp
+
+code:
+class Solution:
+    def minDeletions(self, nums: list[int]) -> int:
+        if not nums:
+            return 0
+    
+        deletions = 0
+        last_kept = nums[0]
+        
+        for i in range(1, len(nums)):
+            if nums[i] == last_kept:
+                deletions += 1
+            else:
+                last_kept = nums[i]
+                
+        return deletions
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = len(nums))
+space complexity:O(1)
+topic used/covered:Array, Greedy

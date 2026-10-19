@@ -1,0 +1,18 @@
+======================================================
+Problem no:2089
+problem name:Find Target Indices After Sorting Array
+
+code:
+class Solution:
+    def targetIndices(self, nums: list[int], target: int) -> list[int]:
+        nums.sort()
+        t=[]
+        for i in range(0,len(nums)):
+            if(nums[i]==target):
+                t.append(i)
+        return t
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n) (n = len(nums))
+space complexity:O(n)
+topic used/covered:Array, Sorting

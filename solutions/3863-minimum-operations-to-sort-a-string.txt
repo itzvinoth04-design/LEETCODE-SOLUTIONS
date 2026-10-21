@@ -1,0 +1,33 @@
+======================================================
+Problem no:3863
+problem name:Minimum Operations to Sort a String
+
+code:
+class Solution:
+    def minOperations(self, s: str) -> int:
+        a = list(s)
+        b = sorted(a)
+        
+        if a == b:
+            return 0
+        if len(b) == 2:
+            return -1 
+            
+        c = min(s)
+        d = max(s)
+        
+        # 1 Operation: One of the boundaries is already in its perfect final place
+        if s[0] == c or s[-1] == d:
+            return 1
+            
+        # 2 Operations: An extreme character sits anywhere in the middle chunk
+        if c in s[1:-1] or d in s[1:-1]:
+            return 2
+            
+        # 3 Operations: Extremes are trapped strictly on opposite outer edges
+        return 3
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n) (n = len(s))
+space complexity:O(n)
+topic used/covered:String, Sorting, Greedy

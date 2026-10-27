@@ -1,0 +1,22 @@
+======================================================
+Problem no:3963
+problem name:Create Grid With Exactly One Path
+
+code:
+class Solution:
+    def createGrid(self, m: int, n: int) -> list[str]:
+        grid=[]
+        for i in range(m):
+            a=[]
+            for j in range(n):
+                if i==0 or j==n-1:
+                    a.append('.')
+                else:
+                    a.append('#')
+            grid.append(''.join(a))
+        return grid
+
+=-------------------------------------------------------------------------=
+time complexity:O(m * n)
+space complexity:O(n) auxiliary (O(m * n) output)
+topic used/covered:Matrix, Constructive

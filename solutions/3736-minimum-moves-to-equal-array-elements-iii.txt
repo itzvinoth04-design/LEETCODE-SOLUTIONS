@@ -1,0 +1,17 @@
+======================================================
+Problem no:3736
+problem name:Minimum Moves to Equal Array Elements III
+
+code:
+class Solution:
+    def minMoves(self, nums: List[int]) -> int:
+        a=max(nums)
+        s=0
+        for i in nums:
+            s+=abs(i-a)
+        return s
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Math

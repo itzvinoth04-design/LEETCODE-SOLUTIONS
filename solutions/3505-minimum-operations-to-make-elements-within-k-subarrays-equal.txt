@@ -1,0 +1,87 @@
+======================================================
+Problem no:3505
+problem name:Minimum Operations to Make Elements Within K Subarrays Equal
+
+code:
+import heapq
+
+class Solution:
+    def minOperations(self, nums: list[int], x: int, k: int) -> int:
+        n = len(nums)
+        costs = [0] * (n - x + 1)
+        
+        max_left, min_right = [], []
+        sum_left, sum_right = 0, 0
+        max_left_size = (x + 1) // 2
+        to_remove = {}
+        
+        active_left_cnt = 0
+        active_right_cnt = 0
+        
+        for i in range(n):
+            num = nums[i]
+            if not max_left or num <= -max_left[0]:
+                heapq.heappush(max_left, -num)
+                sum_left += num
+                active_left_cnt += 1
+            else:
+                heapq.heappush(min_right, num)
+                sum_right += num
+                active_right_cnt += 1
+                
+            if i >= x:
+                old_val = nums[i - x]
+                to_remove[old_val] = to_remove.get(old_val, 0) + 1
+                if max_left and old_val <= -max_left[0]:
+                    sum_left -= old_val
+                    active_left_cnt -= 1
+                else:
+                    sum_right -= old_val
+                    active_right_cnt -= 1
+            
+            while True:
+                while max_left and to_remove.get(-max_left[0], 0) > 0:
+                    val = -heapq.heappop(max_left)
+                    to_remove[val] -= 1
+                while min_right and to_remove.get(min_right[0], 0) > 0:
+                    val = heapq.heappop(min_right)
+                    to_remove[val] -= 1
+                    
+                if active_left_cnt > max_left_size:
+                    val = -heapq.heappop(max_left)
+                    sum_left -= val
+                    heapq.heappush(min_right, val)
+                    sum_right += val
+                    active_left_cnt -= 1
+                    active_right_cnt += 1
+                elif active_left_cnt < max_left_size and active_right_cnt > 0:
+                    val = heapq.heappop(min_right)
+                    sum_right -= val
+                    heapq.heappush(max_left, -val)
+                    sum_left += val
+                    active_left_cnt += 1
+                    active_right_cnt -= 1
+                else:
+                    break
+            
+            if i >= x - 1:
+                median = -max_left[0]
+                cost = sum_right - sum_left + median * (active_left_cnt - active_right_cnt)
+                costs[i - x + 1] = cost
+
+        dp = [[float('inf')] * (k + 1) for _ in range(n + 1)]
+        for i in range(n + 1):
+            dp[i][0] = 0
+            
+        for i in range(1, n + 1):
+            for j in range(1, k + 1):
+                dp[i][j] = dp[i - 1][j]
+                if i >= x:
+                    dp[i][j] = min(dp[i][j], dp[i - x][j - 1] + costs[i - x])
+                    
+        return dp[n][k]
+
+=-------------------------------------------------------------------------=
+time complexity:O(n log n + n * k)
+space complexity:O(n * k)
+topic used/covered:Sliding Window, Heap (Priority Queue), Hash Map, Dynamic Programming

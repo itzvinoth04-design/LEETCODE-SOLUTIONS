@@ -1,0 +1,24 @@
+======================================================
+Problem no:1385
+problem name:Find the Distance Value Between Two Arrays
+
+code:
+class Solution:
+    def findTheDistanceValue(self, arr1: List[int], arr2: List[int], d: int) -> int:
+        t=[]
+        for i in range(len(arr1)):
+            c=0
+            for j in range(len(arr2)):
+                if(abs(arr1[i]-arr2[j])<=d):
+                    continue
+                else:
+                    c+=1
+            if(c==len(arr2)):
+                t.append(c)
+       
+        return len(t)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n * m) (n = len(arr1), m = len(arr2))
+space complexity:O(n)
+topic used/covered:Array, Brute Force

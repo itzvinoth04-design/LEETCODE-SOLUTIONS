@@ -1,0 +1,32 @@
+======================================================
+Problem no:2243
+problem name:Calculate Digit Sum of a String
+
+code:
+class Solution:
+    def digitSum(self, s: str, k: int) -> str:
+        a=s
+        while (len(a)>k):
+            b=len(a)//k
+            c=len(a)%k
+            st=""
+            for i in range(b):
+                sum=0
+                for j in range(k):
+                    sum+=int(a[(i*k)+j])
+                
+                st+=str(sum)
+            
+            if(c>0):
+                j=0
+                for o in range(c):
+                    j+=int(a[len(a)-(o+1)])
+                st+=str(j)
+            
+            a=st
+        return a
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = len(s))
+space complexity:O(n)
+topic used/covered:String, Simulation

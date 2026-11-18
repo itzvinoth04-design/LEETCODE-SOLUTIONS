@@ -1,0 +1,17 @@
+======================================================
+Problem no:2914
+problem name:Minimum Number of Changes to Make Binary String Beautiful
+
+code:
+class Solution:
+    def minChanges(self, s: str) -> int:
+        changes = 0
+        for i in range(0, len(s), 2):
+            if s[i] != s[i + 1]:
+                changes += 1
+        return changes
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:String, Greedy

@@ -1,0 +1,24 @@
+======================================================
+Problem no:2124
+problem name:Check if All A's Appears Before All B's
+
+code:
+class Solution {
+    public boolean checkString(String s) {
+        if(s.contains("b")){
+
+        int a=s.indexOf('b');
+        for(int i=a;i<s.length();i++){
+            if(s.charAt(i)=='a'){
+                return false;
+            }
+        }
+        }
+        return true;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:String

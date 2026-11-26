@@ -1,0 +1,22 @@
+======================================================
+Problem no:3360
+problem name:Stone Removal Game
+
+code:
+class Solution {
+    public boolean canAliceWin(int n) {
+        int remove = 10;
+        boolean aliceTurn = true;
+        while (n >= remove) {
+            n -= remove;
+            remove--;
+            aliceTurn = !aliceTurn;
+        }
+        return !aliceTurn;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(1) (at most 10 iterations for n <= 50)
+space complexity:O(1)
+topic used/covered:Math, Simulation, Game Theory

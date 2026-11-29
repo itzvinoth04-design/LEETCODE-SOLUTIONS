@@ -1,0 +1,29 @@
+======================================================
+Problem no:392
+problem name:Is Subsequence
+
+code:
+class Solution:
+    def isSubsequence(self, s: str, t: str) -> bool:
+        if len(s)>len(t):
+            return False
+        j=len(s)
+        k=0
+        c=0
+        if j==0:
+            return True
+        for i in range(0,len(t)):
+            if t[i]==s[k]:
+                c+=1
+                if k==(j-1):
+                    break
+                else:
+                    k+=1
+        if c==j:
+            return True
+        return False
+
+=-------------------------------------------------------------------------=
+time complexity:O(m) (m = len(t))
+space complexity:O(1)
+topic used/covered:Two Pointers, String

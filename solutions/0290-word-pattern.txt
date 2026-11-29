@@ -1,0 +1,41 @@
+======================================================
+Problem no:290
+problem name:Word Pattern
+
+code:
+class Solution {
+    public boolean wordPattern(String pattern, String s) {
+        HashMap<Character,String> pat= new HashMap<>();
+        String[] list=s.split(" ");
+        if(pattern.length() != list.length){
+            return false;
+        }
+        for(int i=0;i<pattern.length();i++){
+            if(pat.containsKey(pattern.charAt(i))){
+                if(pat.get(pattern.charAt(i)).equals(list[i])){
+                    continue;
+                }
+                else{
+                    return false;
+                }
+            }
+            else{
+                for(char ch : pat.keySet()){
+                    if(pat.get(ch).equals(list[i])){
+                        return false;
+                    }
+                    else{
+                        continue;
+                    }
+                }
+                pat.put(pattern.charAt(i),list[i]);
+            }
+        }
+        return true;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(L) (L = s.length(), constant 26-char alphabet; O(L * n) general)
+space complexity:O(L)
+topic used/covered:Hash Map, String

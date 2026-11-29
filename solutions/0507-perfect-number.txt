@@ -1,0 +1,25 @@
+======================================================
+Problem no:507
+problem name:Perfect Number
+
+code:
+class Solution {
+    public boolean checkPerfectNumber(int num) {
+        int a=0;
+        
+        for(int i=1;i<=num/2;i++){
+            if(num%i==0){
+                a+=i;
+            }
+        }
+        if(a==num){
+            return true;
+        }
+        return false;
+    }
+}
+
+=-------------------------------------------------------------------------=
+time complexity:O(n) (n = num)
+space complexity:O(1)
+topic used/covered:Math

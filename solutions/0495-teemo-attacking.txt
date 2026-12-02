@@ -1,0 +1,19 @@
+======================================================
+Problem no:495
+problem name:Teemo Attacking
+
+code:
+class Solution:
+    def findPoisonedDuration(self, timeSeries: list[int], duration: int) -> int:
+        l=timeSeries[::-1]
+        c=0
+        c+=duration
+        for i in range(0,len(l)-1):
+            c+=min((l[i]-l[i+1]),duration)
+            
+        return c
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(n)
+topic used/covered:Array, Simulation

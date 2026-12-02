@@ -1,0 +1,33 @@
+======================================================
+Problem no:15
+problem name:3Sum
+
+code:
+class Solution:
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
+        se=set()
+        nums.sort()
+        for i in range(0,len(nums)-2):
+            l=i+1
+            r=len(nums)-1
+            while l<r:
+                sums= nums[i]+nums[l]+nums[r]
+                if sums==0:
+                    t=[]
+                    t.extend([nums[i],nums[l],nums[r]])
+                    t.sort()
+                    a=tuple(t)
+
+                    se.add(a)
+                    l+=1
+                    r-=1
+                elif sums>0:
+                    r-=1
+                else:
+                    l+=1
+        return list(se)
+
+=-------------------------------------------------------------------------=
+time complexity:O(n^2)
+space complexity:O(n^2) (triplet set; O(n) for sort)
+topic used/covered:Array, Two Pointers, Sorting, Hash Set

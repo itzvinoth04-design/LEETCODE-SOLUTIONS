@@ -1,0 +1,40 @@
+======================================================
+Problem no:209
+problem name:Minimum Size Subarray Sum
+
+code:
+class Solution:
+    def minSubArrayLen(self, target: int, nums: list[int]) -> int:
+        l=0
+        r=0
+        val=999999
+        s=0
+        s+=nums[l]
+        c=1
+        while(l<len(nums)):
+            if(s>=target):
+                
+                c-=1
+                val=min(val,c)
+                s-=nums[l]
+                l+=1
+            elif(s<target):
+
+                
+
+                if(r<len(nums)-1):
+                    r+=1
+                    c+=1
+                    s+=nums[r]
+                else:
+                    l+=1
+                    if(l<len(nums)):
+                        s-=nums[l]
+        if val==999999:
+            return 0
+        return val+1
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Sliding Window, Two Pointers

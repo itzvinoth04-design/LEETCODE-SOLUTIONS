@@ -1,0 +1,31 @@
+======================================================
+Problem no:643
+problem name:Maximum Average Subarray I
+
+code:
+class Solution:
+    def findMaxAverage(self, nums: List[int], k: int) -> float:
+        ma=-100000000000000
+        s=0
+        c=0
+        l=0
+        r=0
+        s+=nums[l]
+        c+=1
+        while(l<len(nums)-(k-1)):
+            if(c==k):
+                c-=1
+                ma=max(ma,(s)/k)
+                s-=nums[l]
+                l+=1
+                
+            else:
+                r+=1
+                s+=nums[r]
+                c+=1
+        return ma
+
+=-------------------------------------------------------------------------=
+time complexity:O(n)
+space complexity:O(1)
+topic used/covered:Array, Sliding Window

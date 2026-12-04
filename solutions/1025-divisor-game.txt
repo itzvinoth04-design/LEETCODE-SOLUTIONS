@@ -1,0 +1,15 @@
+======================================================
+Problem no:1025
+problem name:Divisor Game
+
+code:
+class Solution:
+    def divisorGame(self, n: int) -> bool:
+        if n%2!=0:
+            return False
+        return True
+
+=-------------------------------------------------------------------------=
+time complexity:O(1)
+space complexity:O(1)
+topic used/covered:Math, Game Theory, Brainteaser

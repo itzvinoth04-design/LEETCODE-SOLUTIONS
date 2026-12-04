@@ -1,0 +1,13 @@
+======================================================
+Problem no:292
+problem name:Nim Game
+
+code:
+class Solution:
+    def canWinNim(self, n: int) -> bool:
+        return n%4!=0
+
+=-------------------------------------------------------------------------=
+time complexity:O(1)
+space complexity:O(1)
+topic used/covered:Math, Game Theory, Brainteaser
